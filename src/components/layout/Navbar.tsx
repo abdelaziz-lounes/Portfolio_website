@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import clsx from "clsx";
 
 const NAV_ITEMS = [
@@ -17,8 +17,9 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-
+      setIsScrolled(window.scrollY > 50);
+      
+      // Simple section tracking
       const sections = NAV_ITEMS.map(item => item.toLowerCase()).reverse();
       for (const section of sections) {
         const element = document.getElementById(section);
@@ -28,8 +29,7 @@ export default function Navbar() {
         }
       }
     };
-
-    handleScroll();
+    
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -38,7 +38,10 @@ export default function Navbar() {
     e.preventDefault();
     const element = document.getElementById(id);
     if (element) {
-      window.scrollTo({ top: element.offsetTop - 90, behavior: "smooth" });
+      window.scrollTo({
+        top: element.offsetTop - 80,
+        behavior: "smooth"
+      });
     }
     if (mobileMenuOpen) setMobileMenuOpen(false);
   };
@@ -46,97 +49,65 @@ export default function Navbar() {
   return (
     <>
       <motion.nav
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="fixed top-0 inset-x-0 z-50 flex justify-center px-3 md:px-6 pt-3 md:pt-4 pointer-events-none"
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.8, delay: 2.5 }}
+        className={clsx(
+          "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
+          "bg-midnight/75 backdrop-blur-xl border-b border-primary/15",
+          isScrolled && "py-3 bg-midnight/90 border-primary/25 shadow-[0_4px_30px_rgba(0,0,0,0.6)]"
+        )}
       >
-        <div
-          className={clsx(
-            "pointer-events-auto w-full max-w-6xl flex items-center justify-between gap-4 rounded-full border pl-2 pr-2 py-2 backdrop-blur-xl transition-all duration-300",
-            isScrolled
-              ? "bg-[#0a0e20]/90 border-primary/25 shadow-[0_10px_40px_rgba(0,0,0,0.65),0_0_0_1px_rgba(87,189,218,0.05)]"
-              : "bg-[#0a0e20]/70 border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
-          )}
-        >
-          {/* Brand */}
-          <a
-            href="#home"
-            onClick={(e) => handleNavClick(e, "home")}
-            className="flex items-center gap-2.5 shrink-0"
-            aria-label="Back to top"
+        <div className="max-w-7xl mx-auto flex items-center justify-center relative w-full">
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center justify-center gap-2">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                onClick={(e) => handleNavClick(e, item.toLowerCase())}
+                className={clsx(
+                  "px-4 py-2 rounded-full text-[10px] font-mono uppercase tracking-widest transition-all duration-300 relative group overflow-hidden border",
+                  activeSection === item 
+                    ? "text-white border-primary/60 shadow-[0_0_20px_rgba(87,189,218,0.35)]" 
+                    : "text-gray-300 hover:text-white border-white/15 bg-white/5 hover:bg-white/10 hover:border-primary/40"
+                )}
+              >
+                {/* Active Apple Glass Glow */}
+                {activeSection === item && (
+                  <motion.div 
+                    layoutId="navbar-indicator"
+                    className="absolute inset-0 bg-gradient-to-b from-primary/30 to-primary/5 backdrop-blur-xl z-[-1]"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+                {/* Hover glow effect for non-active */}
+                {activeSection !== item && (
+                  <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-[-1]" />
+                )}
+                <span className="relative z-10">{item}</span>
+              </a>
+            ))}
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button 
+            className="lg:hidden text-white absolute right-4"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary text-midnight font-mono font-bold text-sm flex items-center justify-center shadow-[0_0_18px_rgba(87,189,218,0.35)]">
-              AL
-            </span>
-            <span className="hidden sm:block text-sm font-semibold tracking-tight text-white">
-              Abdelaziz Lounes
-            </span>
-          </a>
-
-          {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-1">
-            {NAV_ITEMS.filter(i => i !== "Home" && i !== "Contact").map((item) => {
-              const active = activeSection === item;
-              return (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  onClick={(e) => handleNavClick(e, item.toLowerCase())}
-                  className={clsx(
-                    "relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-mono lowercase transition-colors duration-200",
-                    active ? "text-primary" : "text-gray-400 hover:text-white hover:bg-white/5"
-                  )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="navbar-indicator"
-                      className="absolute inset-0 rounded-full bg-primary/10 border border-primary/30 shadow-[0_0_20px_rgba(87,189,218,0.2)]"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-                    />
-                  )}
-                  {active && <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-primary" />}
-                  <span className="relative z-10">{item}</span>
-                </a>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2">
-            {/* CTA */}
-            <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, "contact")}
-              className={clsx(
-                "hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-300 border",
-                activeSection === "Contact"
-                  ? "bg-primary text-midnight border-primary"
-                  : "bg-gradient-to-r from-primary to-secondary text-midnight border-transparent hover:brightness-110 shadow-[0_0_20px_rgba(139,124,246,0.35)]"
-              )}
-            >
-              Let&apos;s talk <ArrowUpRight className="w-4 h-4" />
-            </a>
-
-            {/* Mobile toggle */}
-            <button
-              className="lg:hidden w-9 h-9 rounded-full border border-white/15 bg-white/5 text-white flex items-center justify-center"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-            >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-            </button>
-          </div>
+            {mobileMenuOpen ? <X /> : <Menu />}
+          </button>
         </div>
       </motion.nav>
 
-      {/* Mobile menu */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 bg-midnight/95 backdrop-blur-xl flex flex-col items-center justify-center pt-20"
+            initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            animate={{ opacity: 1, backdropFilter: "blur(20px)" }}
+            exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
+            className="fixed inset-0 z-40 bg-midnight/90 flex flex-col items-center justify-center pt-20"
           >
             {NAV_ITEMS.map((item, i) => (
               <motion.a
@@ -148,7 +119,7 @@ export default function Navbar() {
                 onClick={(e) => handleNavClick(e, item.toLowerCase())}
                 className={clsx(
                   "py-3 text-2xl font-light tracking-wider",
-                  activeSection === item ? "text-primary" : "text-gray-400"
+                  activeSection === item ? "text-primary glow-text" : "text-gray-400"
                 )}
               >
                 {item}

@@ -10,9 +10,8 @@
   --background: var(--color-midnight);
   --foreground: var(--color-text);
   
-  --font-sans: var(--font-sans-family), system-ui, sans-serif;
-  --font-mono: var(--font-mono-family), ui-monospace, monospace;
-  --font-serif: var(--font-serif-family), Georgia, serif;
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
 }
 
 :root {
@@ -21,10 +20,7 @@
 }
 
 body {
-  background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(139, 124, 246, 0.10), transparent 60%),
-    radial-gradient(900px 500px at -10% 10%, rgba(87, 189, 218, 0.08), transparent 60%),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   overflow-x: hidden;
 }
@@ -37,36 +33,11 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Accent words: italic serif with a cyan to violet gradient */
 .text-gradient {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  padding-right: 0.08em;
-  background: linear-gradient(100deg, #57bdda 10%, #8b7cf6 90%);
+  background: linear-gradient(to right, #57bdda, #8b7cf6);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* Faint math formulas floating in the hero background */
-.math-float {
-  font-family: var(--font-serif);
-  font-style: italic;
-  color: rgba(139, 124, 246, 0.13);
-  white-space: nowrap;
-  user-select: none;
-}
-
-/* Faint grid behind the hero, faded out towards the edges */
-.hero-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
 }
 
 .glow-primary {

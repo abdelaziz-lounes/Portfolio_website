@@ -1,23 +1,16 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import LenisProvider from "@/components/layout/LenisProvider";
 
-const sans = Space_Grotesk({
-  variable: "--font-sans-family",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const mono = JetBrains_Mono({
-  variable: "--font-mono-family",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-const serif = Instrument_Serif({
-  variable: "--font-serif-family",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -33,9 +26,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${serif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-midnight text-text font-sans selection:bg-primary selection:text-midnight">
+      <body className="min-h-full flex flex-col bg-midnight text-text selection:bg-primary selection:text-midnight">
         <LenisProvider>
           {children}
         </LenisProvider>
