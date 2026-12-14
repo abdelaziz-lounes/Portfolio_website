@@ -2,10 +2,8 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import {
-  BrainCircuit, Scale, Activity, Mountain, ShieldCheck, Bot, FolderGit2,
-  ArrowUpRight, X, Trophy, Lock, CheckCircle2, Layers, Sparkles,
-} from "lucide-react";
+import { createPortal } from "react-dom";
+import { ArrowUpRight, X, Lock, Trophy } from "lucide-react";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -13,18 +11,19 @@ const GithubIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-type Category = "GenAI & Agents" | "RAG" | "Machine Learning" | "MLOps";
+type Category = "GenAI & RAG" | "Agents & Automation" | "Machine Learning" | "MLOps";
 
 interface Project {
   id: string;
   title: string;
   subtitle: string;
   year: string;
-  context: string; // "Personal project", "Air France", ...
+  context: string;
   badge?: string;
-  categories: Category[];
-  icon: React.ReactNode;
-  gradient: string;
+  category: Category; // main category, shown on the card
+  tags: Category[];   // every filter the project appears under
+  image: string;      // replace with your own screenshots in /public/projects/
+  ratio: number;      // image aspect ratio, varies the grid rhythm
   description: string;
   highlights: string[];
   metrics: { value: string; label: string }[];
@@ -34,18 +33,21 @@ interface Project {
   confidential?: boolean;
 }
 
+const img = (id: string) => `https://images.unsplash.com/photo-${id}?q=80&w=1000&auto=format&fit=crop`;
+
 // Edit this array to add, remove or reorder projects.
 const PROJECTS: Project[] = [
   {
     id: "alpinia",
-    title: "AlpinIA",
-    subtitle: "AI marketing platform for tourism",
+    title: "AlpinIA — AI Marketing for Tourism",
+    subtitle: "Generative AI Hackathon finalist",
     year: "2026",
     context: "Hackathon",
-    badge: "Generative AI Hackathon Finalist",
-    categories: ["GenAI & Agents", "Machine Learning"],
-    icon: <Mountain className="w-10 h-10" />,
-    gradient: "from-sky-500/40 via-indigo-600/30 to-violet-700/40",
+    badge: "Finalist",
+    category: "Agents & Automation",
+    tags: ["Agents & Automation", "GenAI & RAG", "Machine Learning"],
+    image: img("1451187580459-43490279c0fa"),
+    ratio: 1.5,
     description:
       "An AI marketing-advice platform for tourism: ETL pipeline with double validation by AI agents (LLM-as-a-Judge), ML models for market and customer segmentation, and a Gemini-powered conversational assistant.",
     highlights: [
@@ -63,14 +65,14 @@ const PROJECTS: Project[] = [
   },
   {
     id: "legal-rag",
-    title: "FR AI Legal Assistant",
+    title: "FR AI Legal Assistant — RAG & MLOps",
     subtitle: "End-to-end legal RAG system",
     year: "2025",
     context: "Personal project",
-    badge: "MLOps",
-    categories: ["RAG", "MLOps", "GenAI & Agents"],
-    icon: <Scale className="w-10 h-10" />,
-    gradient: "from-emerald-500/40 via-teal-600/30 to-cyan-700/40",
+    category: "GenAI & RAG",
+    tags: ["GenAI & RAG", "MLOps"],
+    image: img("1532012197267-da84d127e765"),
+    ratio: 1.78,
     description:
       "A complete RAG pipeline over the French Labour Code: Legifrance data, Snowflake Cortex embeddings and GPU generation with Ollama, industrialized with a full MLOps stack.",
     highlights: [
@@ -90,14 +92,14 @@ const PROJECTS: Project[] = [
   },
   {
     id: "af-assistant",
-    title: "Multi-Agent AI Assistant",
-    subtitle: "Internal assistant deployed on GCP",
-    year: "2025 – 2026",
+    title: "Multi-Agent AI Assistant on GCP",
+    subtitle: "Internal assistant for 500+ employees",
+    year: "2026",
     context: "Air France",
-    badge: "In production",
-    categories: ["GenAI & Agents", "RAG", "MLOps"],
-    icon: <Bot className="w-10 h-10" />,
-    gradient: "from-blue-600/40 via-blue-800/30 to-slate-800/40",
+    category: "Agents & Automation",
+    tags: ["Agents & Automation", "GenAI & RAG", "MLOps"],
+    image: img("1620712943543-bcc4688e7485"),
+    ratio: 1.78,
     description:
       "Multi-agent orchestration of an assistant that answers employee questions from 3 internal document bases. Built in a team of six and deployed on GCP.",
     highlights: [
@@ -120,9 +122,10 @@ const PROJECTS: Project[] = [
     subtitle: "IATA · EASA · ICAO non-compliance detection",
     year: "2026",
     context: "Air France",
-    categories: ["RAG", "GenAI & Agents"],
-    icon: <ShieldCheck className="w-10 h-10" />,
-    gradient: "from-rose-500/40 via-red-700/30 to-orange-700/40",
+    category: "GenAI & RAG",
+    tags: ["GenAI & RAG"],
+    image: img("1677442136019-21780ecad995"),
+    ratio: 1.78,
     description:
       "RAG pipeline for a platform that detects non-compliance with aviation rules: document import, indexing and search over regulatory texts.",
     highlights: [
@@ -130,9 +133,7 @@ const PROJECTS: Project[] = [
       "Covers IATA, EASA and ICAO regulations",
       "Helped put automated document processing into production",
     ],
-    metrics: [
-      { value: "3", label: "Regulators covered" },
-    ],
+    metrics: [{ value: "3", label: "Regulators covered" }],
     tech: ["Python", "RAG", "Vertex AI", "Vector Search", "GCP"],
     confidential: true,
   },
@@ -142,9 +143,10 @@ const PROJECTS: Project[] = [
     subtitle: "IoT & Deep Learning",
     year: "2025",
     context: "Academic project",
-    categories: ["Machine Learning"],
-    icon: <Activity className="w-10 h-10" />,
-    gradient: "from-amber-500/40 via-orange-600/30 to-yellow-700/40",
+    category: "Machine Learning",
+    tags: ["Machine Learning"],
+    image: img("1466611653911-95081537e5b7"),
+    ratio: 1.6,
     description:
       "An IoT and deep learning system for real-time monitoring of CNC machines from their electrical signals.",
     highlights: [
@@ -152,9 +154,7 @@ const PROJECTS: Project[] = [
       "Signal processing and feature extraction",
       "Compared DNN and LSTM architectures",
     ],
-    metrics: [
-      { value: "DNN vs LSTM", label: "Benchmark" },
-    ],
+    metrics: [{ value: "DNN vs LSTM", label: "Benchmark" }],
     tech: ["Python", "TensorFlow", "Keras", "LSTM", "IoT", "Signal Processing"],
     githubUrl: "https://github.com/abdelaziz-lounes",
   },
@@ -164,9 +164,10 @@ const PROJECTS: Project[] = [
     subtitle: "Search over the internal document base",
     year: "2025",
     context: "Air France",
-    categories: ["GenAI & Agents", "RAG"],
-    icon: <BrainCircuit className="w-10 h-10" />,
-    gradient: "from-fuchsia-500/40 via-purple-700/30 to-indigo-800/40",
+    category: "GenAI & RAG",
+    tags: ["GenAI & RAG", "Agents & Automation"],
+    image: img("1526374965328-7f61d4dc18c5"),
+    ratio: 1.78,
     description:
       "Prototype conversational assistant to make search easier in DOK, Air France's internal document base, with a documentation restructuring effort to improve answer quality.",
     highlights: [
@@ -174,80 +175,70 @@ const PROJECTS: Project[] = [
       "Reorganized hundreds of pages: classification, metadata and chunking",
       "Better answers and source traceability",
     ],
-    metrics: [
-      { value: "100s", label: "Pages restructured" },
-    ],
+    metrics: [{ value: "100s", label: "Pages restructured" }],
     tech: ["Python", "LLM", "NLP", "Chunking", "Metadata"],
     confidential: true,
   },
 ];
 
-const FILTERS: ("All" | Category)[] = ["All", "GenAI & Agents", "RAG", "Machine Learning", "MLOps"];
+const FILTERS: ("All" | Category)[] = ["All", "GenAI & RAG", "Agents & Automation", "Machine Learning", "MLOps"];
+const PAGE_SIZE = 6;
+const pad = (n: number) => String(n).padStart(2, "0");
 
-function ProjectVisual({ project, index, large }: { project: Project; index: number; large?: boolean }) {
+const stepEase = "[transition-timing-function:steps(3)]";
+
+function Cover({ project, ratio }: { project: Project; ratio?: number }) {
+  const [failed, setFailed] = useState(false);
   return (
-    <div className={`relative overflow-hidden bg-gradient-to-br ${project.gradient} ${large ? "h-full min-h-[260px]" : "h-44"}`}>
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_80%)]" />
-      <div className="absolute -right-10 -bottom-10 w-48 h-48 rounded-full bg-white/10 blur-3xl" />
-      <span className="absolute top-4 left-5 font-mono text-xs text-white/60 tracking-widest">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="p-5 rounded-3xl bg-midnight/40 backdrop-blur-md border border-white/15 text-white shadow-2xl group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
-          {project.icon}
-        </div>
-      </div>
-      {project.badge && (
-        <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-midnight/70 backdrop-blur border border-white/15 text-[10px] font-mono uppercase tracking-wider text-primary">
-          {/finalist/i.test(project.badge) ? <Trophy className="w-3 h-3" /> : <Sparkles className="w-3 h-3" />} {project.badge}
-        </span>
+    <div
+      className="relative overflow-hidden bg-white/5 w-full grayscale transition-[filter] duration-700 group-hover:grayscale-0 group-focus-visible:grayscale-0"
+      style={{ aspectRatio: `${ratio ?? project.ratio} / 1` }}
+    >
+      {/* Fallback when the image can't load */}
+      <div className="absolute inset-0 bg-gradient-to-br from-secondary/40 via-midnight to-primary/10" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:20px_20px]" />
+      {!failed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+        />
       )}
     </div>
   );
 }
 
-function ProjectLinks({ project, onDetails }: { project: Project; onDetails?: () => void }) {
+function Brackets() {
+  const base = `absolute h-4 w-4 border-primary opacity-0 transition-opacity duration-300 ${stepEase} group-hover:opacity-100 group-focus-visible:opacity-100`;
   return (
-    <div className="flex items-center gap-2">
-      {onDetails && (
-      <button
-        onClick={onDetails}
-        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary/10 border border-primary/40 text-primary text-xs font-medium hover:bg-primary hover:text-midnight transition-colors"
-      >
-        Details <ArrowUpRight className="w-3.5 h-3.5" />
-      </button>
-      )}
-      {project.githubUrl && (
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full glass border border-white/10 text-white text-xs hover:border-white/40 transition-colors"
-        >
-          <GithubIcon className="w-3.5 h-3.5" /> Code
-        </a>
-      )}
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full glass border border-white/10 text-white text-xs hover:border-white/40 transition-colors"
-        >
-          Live <ArrowUpRight className="w-3.5 h-3.5" />
-        </a>
-      )}
-      {project.confidential && (
-        <span className="inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-mono text-gray-500">
-          <Lock className="w-3 h-3" /> Confidential
-        </span>
-      )}
+    <div className="pointer-events-none absolute inset-0 text-[10px] uppercase tracking-[0.2em] font-mono">
+      <span className={`absolute right-3 top-3 bg-primary px-1.5 py-1 text-midnight opacity-0 transition-opacity duration-200 ${stepEase} group-hover:opacity-100 group-focus-visible:opacity-100 md:right-4 md:top-4`}>
+        [ View ↗ ]
+      </span>
+      <span className={`${base} left-2 top-2 border-l border-t`} />
+      <span className={`${base} right-2 top-2 border-r border-t`} />
+      <span className={`${base} bottom-2 left-2 border-b border-l`} />
+      <span className={`${base} bottom-2 right-2 border-b border-r`} />
     </div>
+  );
+}
+
+function YearDot({ year }: { year: string }) {
+  return (
+    <span className="flex shrink-0 items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-gray-500">
+      <span className="h-1.5 w-1.5 border border-white/70 transition-colors group-hover:border-primary group-hover:bg-primary" />
+      {year}
+    </span>
   );
 }
 
 export default function Projects() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [view, setView] = useState<"grid" | "list">("grid");
+  const [limit, setLimit] = useState(PAGE_SIZE);
   const [selected, setSelected] = useState<Project | null>(null);
 
   useEffect(() => {
@@ -256,148 +247,171 @@ export default function Projects() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const visible = PROJECTS.filter((p) => filter === "All" || p.categories.includes(filter));
-  const [featured, ...rest] = visible;
-  const indexOf = (p: Project) => PROJECTS.indexOf(p);
+  const filtered = PROJECTS.filter((p) => filter === "All" || p.tags.includes(filter));
+  const visible = filtered.slice(0, limit);
+  const remaining = filtered.length - visible.length;
 
   return (
-    <section className="py-20 md:py-32 px-4 md:px-6 w-full min-h-screen relative overflow-hidden bg-midnight">
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute top-1/3 -left-40 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 blur-[150px] rounded-full" />
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10">
+    <section className="relative z-10 w-full bg-midnight">
+      <div className="mx-auto max-w-[1400px] px-5 py-24 md:px-10 md:py-36">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-14"
-        >
-          <span className="text-secondary font-mono text-sm tracking-widest uppercase mb-6 block">
-            <FolderGit2 className="inline-block w-4 h-4 mr-2 mb-1" />
-            Selected Work
-          </span>
-          <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-6 text-white drop-shadow-2xl">
-            Projects
-          </h2>
-          <p className="text-gray-400 font-light text-lg max-w-2xl mx-auto leading-relaxed">
-            AI systems I built or helped ship, from production assistants at Air France to personal RAG and ML projects.
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-primary">[02] — Projects</p>
+            <h2 className="mt-5 text-[clamp(2.75rem,8vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-tighter text-white">
+              <span className="block">Recent</span>
+              <span className="block">
+                projects<span className="text-primary">.</span>
+              </span>
+            </h2>
+          </motion.div>
+          <p className="max-w-xs text-[13px] leading-relaxed text-white/70 font-mono">
+            Production work at Air France, a hackathon and personal projects. Click a project to see the details.
           </p>
-        </motion.div>
-
-        {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {FILTERS.map((f) => {
-            const count = f === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(f)).length;
-            const active = filter === f;
-            return (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`relative px-5 py-2 rounded-full text-xs font-mono uppercase tracking-widest border transition-colors ${
-                  active ? "text-midnight border-primary" : "text-gray-400 border-white/10 hover:text-white hover:border-white/30 glass"
-                }`}
-              >
-                {active && (
-                  <motion.span layoutId="project-filter" className="absolute inset-0 rounded-full bg-primary" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />
-                )}
-                <span className="relative z-10">
-                  {f} <span className={active ? "text-midnight/60" : "text-gray-600"}>({count})</span>
-                </span>
-              </button>
-            );
-          })}
         </div>
 
-        <AnimatePresence mode="popLayout">
-          {/* Featured (first visible) project */}
-          {featured && (
-            <motion.article
-              key={`featured-${featured.id}`}
-              layout
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.5 }}
-              className="group glass rounded-[2rem] border border-white/10 hover:border-primary/30 overflow-hidden grid grid-cols-1 lg:grid-cols-2 mb-8 transition-colors"
-            >
-              <ProjectVisual project={featured} index={indexOf(featured)} large />
-              <div className="p-6 md:p-10 flex flex-col">
-                <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-widest text-gray-500 mb-3">
-                  <span className="text-secondary">{featured.context}</span>
-                  <span>·</span>
-                  <span>{featured.year}</span>
-                </div>
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-1">{featured.title}</h3>
-                <p className="text-primary/80 mb-5">{featured.subtitle}</p>
-                <p className="text-gray-400 leading-relaxed mb-6">{featured.description}</p>
-                <div className="flex flex-wrap gap-6 mb-6">
-                  {featured.metrics.map((m) => (
-                    <div key={m.label}>
-                      <div className="text-2xl font-bold text-white">{m.value}</div>
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-gray-500">{m.label}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {featured.tech.map((t) => (
-                    <span key={t} className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-300">{t}</span>
-                  ))}
-                </div>
-                <div className="mt-auto">
-                  <ProjectLinks project={featured} onDetails={() => setSelected(featured)} />
-                </div>
-              </div>
-            </motion.article>
-          )}
-        </AnimatePresence>
-
-        {/* Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {rest.map((project, i) => (
-              <motion.article
-                key={project.id}
-                layout
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                whileHover={{ y: -6 }}
-                className="group glass rounded-3xl border border-white/10 hover:border-primary/30 overflow-hidden flex flex-col transition-colors"
+        {/* Filters + view toggle */}
+        <div className="mb-12 mt-12 flex flex-col gap-4 border-y border-white/10 py-4 md:mb-16 md:flex-row md:items-center md:justify-between">
+          <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
+            {FILTERS.map((f) => {
+              const count = f === "All" ? PROJECTS.length : PROJECTS.filter((p) => p.tags.includes(f)).length;
+              const active = filter === f;
+              return (
+                <button
+                  key={f}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => {
+                    setFilter(f);
+                    setLimit(PAGE_SIZE);
+                  }}
+                  className={`cursor-pointer border px-3 py-2 text-[11px] font-mono uppercase tracking-[0.15em] transition-colors duration-150 [transition-timing-function:steps(2)] ${
+                    active ? "border-primary bg-primary text-midnight" : "border-white/10 text-white/80 hover:border-white"
+                  }`}
+                >
+                  {f} <span className={active ? "opacity-60" : "text-gray-500"}>{pad(count)}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div role="group" aria-label="Display" className="flex shrink-0 self-start border border-white/10 md:self-auto">
+            {(["grid", "list"] as const).map((v) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={view === v}
+                onClick={() => setView(v)}
+                className={`flex cursor-pointer items-center gap-2 px-3 py-2 text-[11px] font-mono uppercase tracking-[0.15em] transition-colors duration-150 [transition-timing-function:steps(2)] ${
+                  view === v ? "bg-primary text-midnight" : "text-white/70 hover:text-white"
+                }`}
               >
-                <ProjectVisual project={project} index={indexOf(project)} />
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-gray-500 mb-2">
-                    <span className="text-secondary">{project.context}</span>
-                    <span>·</span>
-                    <span>{project.year}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">{project.title}</h3>
-                  <p className="text-sm text-primary/70 mb-3">{project.subtitle}</p>
-                  <p className="text-sm text-gray-400 leading-relaxed mb-5 line-clamp-3">{project.description}</p>
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {project.tech.slice(0, 5).map((t) => (
-                      <span key={t} className="text-[10px] font-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-300">{t}</span>
-                    ))}
-                    {project.tech.length > 5 && (
-                      <span className="text-[10px] font-mono px-2 py-1 text-gray-500">+{project.tech.length - 5}</span>
-                    )}
-                  </div>
-                  <div className="mt-auto">
-                    <ProjectLinks project={project} onDetails={() => setSelected(project)} />
-                  </div>
-                </div>
-              </motion.article>
+                {v === "grid" ? (
+                  <span aria-hidden="true" className="grid grid-cols-2 gap-[2px]">
+                    {[0, 1, 2, 3].map((i) => <span key={i} className="h-1.5 w-1.5 bg-current" />)}
+                  </span>
+                ) : (
+                  <span aria-hidden="true" className="flex flex-col gap-[2px]">
+                    {[0, 1, 2].map((i) => <span key={i} className="h-[2px] w-3.5 bg-current" />)}
+                  </span>
+                )}
+                {v}
+              </button>
             ))}
-          </AnimatePresence>
-        </motion.div>
+          </div>
+        </div>
+
+        {/* Projects */}
+        {view === "grid" ? (
+          <div className="columns-1 gap-6 md:columns-2 lg:columns-3">
+            <AnimatePresence mode="popLayout">
+              {visible.map((project, i) => (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.4, delay: (i % 3) * 0.08, ease: "easeOut" }}
+                  className="mb-12 break-inside-avoid md:mb-16"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setSelected(project)}
+                    aria-label={`Open project ${project.title}`}
+                    className="group block w-full cursor-pointer text-left outline-none"
+                  >
+                    <div className="relative">
+                      <Cover project={project} />
+                      <Brackets />
+                      {project.badge && (
+                        <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 bg-midnight/80 border border-primary/40 px-1.5 py-1 text-[10px] font-mono uppercase tracking-[0.2em] text-primary md:left-4 md:bottom-4">
+                          <Trophy className="w-3 h-3" /> {project.badge}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-4 flex items-start justify-between gap-4 border-t border-white/10 pt-4">
+                      <div>
+                        <h3 className="text-2xl font-bold uppercase leading-none tracking-tight text-white md:text-[1.7rem]">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 text-[11px] font-mono uppercase tracking-[0.2em] text-gray-500">
+                          {project.category} · {project.context}
+                        </p>
+                      </div>
+                      <YearDot year={project.year} />
+                    </div>
+                  </button>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        ) : (
+          <ul className="border-t border-white/10">
+            {visible.map((project, i) => (
+              <motion.li
+                key={project.id}
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: i * 0.05 }}
+                className="border-b border-white/10"
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="group grid w-full cursor-pointer grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-5 text-left outline-none md:grid-cols-[3rem_1fr_14rem_6rem_2rem] md:py-6"
+                >
+                  <span className="font-mono text-[11px] text-gray-500">{pad(i + 1)}</span>
+                  <span className="text-xl font-bold uppercase leading-none tracking-tight text-white transition-colors group-hover:text-primary md:text-3xl">
+                    {project.title}
+                  </span>
+                  <span className="hidden text-[11px] font-mono uppercase tracking-[0.2em] text-gray-500 md:block">{project.category}</span>
+                  <span className="hidden md:block"><YearDot year={project.year} /></span>
+                  <ArrowUpRight className="h-5 w-5 text-gray-500 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                </button>
+              </motion.li>
+            ))}
+          </ul>
+        )}
+
+        {/* Counter + load more */}
+        <div className="mt-8 flex flex-col items-center gap-4">
+          <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-gray-500">
+            {pad(visible.length)} / {pad(filtered.length)} projects
+          </p>
+          {remaining > 0 && (
+            <button
+              type="button"
+              onClick={() => setLimit((l) => l + PAGE_SIZE)}
+              className="border border-white/70 px-5 py-3 text-[11px] font-mono uppercase tracking-[0.2em] text-white transition-colors duration-150 [transition-timing-function:steps(2)] hover:bg-primary hover:border-primary hover:text-midnight"
+            >
+              See more projects +{remaining}
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Details modal */}
+      {/* Details modal, rendered at the body level so it sits above the navbar */}
+      {typeof document !== "undefined" && createPortal(
       <AnimatePresence>
         {selected && (
           <motion.div
@@ -405,69 +419,100 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
             data-lenis-prevent
           >
             <motion.div
-              initial={{ opacity: 0, y: 40, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 40, scale: 0.97 }}
-              transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 30 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-[#0b0b12] border border-white/10 rounded-3xl shadow-2xl"
+              className="group w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#0b0b10] border border-white/15"
             >
               <div className="relative">
-                <ProjectVisual project={selected} index={indexOf(selected)} />
+                <Cover project={selected} ratio={2.4} />
                 <button
                   onClick={() => setSelected(null)}
                   aria-label="Close"
-                  className="absolute bottom-3 right-3 p-2 rounded-full bg-midnight/70 border border-white/15 text-white hover:bg-white/20"
+                  className="absolute right-3 top-3 border border-white/30 bg-midnight/80 p-2 text-white hover:bg-primary hover:text-midnight transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <div className="p-6 md:p-8">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gray-500 mb-2">
-                  <span className="text-secondary">{selected.context}</span>
-                  <span>·</span>
-                  <span>{selected.year}</span>
-                </div>
-                <h3 className="text-3xl font-bold text-white mb-1">{selected.title}</h3>
-                <p className="text-primary/80 mb-5">{selected.subtitle}</p>
-                <p className="text-gray-400 leading-relaxed mb-6">{selected.description}</p>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-6">
+              <div className="p-6 md:p-10">
+                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
+                  <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-primary">
+                    [{pad(PROJECTS.indexOf(selected) + 1)}] — {selected.context}
+                  </p>
+                  <YearDot year={selected.year} />
+                </div>
+                <h3 className="text-3xl md:text-5xl font-extrabold uppercase leading-[0.95] tracking-tighter text-white">
+                  {selected.title}
+                </h3>
+                <p className="mt-3 text-[12px] font-mono uppercase tracking-[0.2em] text-gray-500">{selected.subtitle}</p>
+                <p className="mt-6 text-gray-300 leading-relaxed">{selected.description}</p>
+
+                <div className="mt-8 grid grid-cols-2 sm:grid-cols-3 border-l border-t border-white/10">
                   {selected.metrics.map((m) => (
-                    <div key={m.label} className="rounded-2xl bg-white/5 border border-white/10 p-4">
-                      <div className="text-xl font-bold text-white">{m.value}</div>
-                      <div className="text-[10px] font-mono uppercase tracking-wider text-gray-500">{m.label}</div>
+                    <div key={m.label} className="border-r border-b border-white/10 p-4">
+                      <div className="text-2xl font-bold text-white">{m.value}</div>
+                      <div className="mt-1 text-[10px] font-mono uppercase tracking-[0.2em] text-gray-500">{m.label}</div>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gray-400 mb-3">
-                  <Layers className="w-4 h-4 text-primary" /> What I did
-                </div>
-                <ul className="space-y-2 mb-6">
+                <p className="mt-8 mb-3 text-[11px] font-mono uppercase tracking-[0.25em] text-primary">[ What I did ]</p>
+                <ul className="space-y-2">
                   {selected.highlights.map((h) => (
                     <li key={h} className="flex gap-3 text-sm text-gray-300">
-                      <CheckCircle2 className="w-4 h-4 text-secondary shrink-0 mt-0.5" /> {h}
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-primary" /> {h}
                     </li>
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap gap-2 mb-8">
+                <p className="mt-8 mb-3 text-[11px] font-mono uppercase tracking-[0.25em] text-primary">[ Stack ]</p>
+                <div className="flex flex-wrap gap-2">
                   {selected.tech.map((t) => (
-                    <span key={t} className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-gray-300">{t}</span>
+                    <span key={t} className="border border-white/15 px-2.5 py-1 text-[11px] font-mono uppercase tracking-wider text-gray-300">{t}</span>
                   ))}
                 </div>
 
-                <ProjectLinks project={selected} />
+                <div className="mt-10 flex flex-wrap items-center gap-3">
+                  {selected.githubUrl && (
+                    <a
+                      href={selected.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-primary bg-primary px-4 py-2.5 text-[11px] font-mono uppercase tracking-[0.2em] text-midnight hover:bg-transparent hover:text-primary transition-colors"
+                    >
+                      <GithubIcon className="w-4 h-4" /> Source code
+                    </a>
+                  )}
+                  {selected.liveUrl && (
+                    <a
+                      href={selected.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-white/40 px-4 py-2.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white hover:border-white transition-colors"
+                    >
+                      Live demo <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                  {selected.confidential && (
+                    <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-gray-500">
+                      <Lock className="w-3.5 h-3.5" /> Internal project · code confidential
+                    </span>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body
+      )}
     </section>
   );
 }

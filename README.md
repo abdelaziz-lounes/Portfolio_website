@@ -55,9 +55,10 @@ The architecture is strictly modularized into isolated semantic components locat
 A cinematic introduction featuring GSAP-style parallax scrolling, animated particle backgrounds, and a staggered typography entrance. It includes glowing Call-To-Action buttons that intercept routing for smooth, layout-preserving navigation.
 
 ### 2. Projects (`Projects.tsx`)
-A featured project followed by a card grid, with animated category filters and a details modal for each project.
+An editorial grid inspired by [anass-amzil.netlify.app](https://anass-amzil.netlify.app/): black-and-white photos that turn to color on hover with corner brackets, square category filters with counts, a grid/list toggle, a "see more" button and a details modal for each project.
 - Data-driven rendering via the `PROJECTS` array at the top of the file.
 - Each project can link to code (`githubUrl`), a demo (`liveUrl`) or be marked `confidential`.
+- Project images are stock photos for now: put your own screenshots in `public/projects/` and set `image: "/projects/your-file.jpg"`.
 
 ### 3. Neural Node Skills (`Skills.tsx`)
 An interactive neural-network visualization of technical skills. Skills are grouped into modular "domains" (AI Systems, MLOps, Backend, etc.) that expand and reveal sub-routines upon hovering, simulating a data-retrieval interface.
