@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MessageSquare, Terminal, ExternalLink, Hexagon, Code2, TerminalSquare } from "lucide-react";
+import { Mail, MessageSquare, ExternalLink, Phone, FileText } from "lucide-react";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -16,57 +16,40 @@ const LinkedinIcon = ({ className }: { className?: string }) => (
     <circle cx="4" cy="4" r="2"></circle>
   </svg>
 );
-import Link from "next/link";
 
 export default function Contact() {
   const socialLinks = [
     {
-      name: "GitHub",
-      url: "https://github.com/jiyajahnavi",
-      icon: <GithubIcon className="w-6 h-6" />,
-      handle: "jiyajahnavi",
-      color: "hover:text-white hover:border-white/40 hover:bg-white/5",
-      delay: 0.1
-    },
-    {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/jiya-jahnavi/",
+      url: "https://www.linkedin.com/in/lounes-abdelaziz",
       icon: <LinkedinIcon className="w-6 h-6" />,
-      handle: "jiya-jahnavi",
+      handle: "lounes-abdelaziz",
       color: "hover:text-[#0A66C2] hover:border-[#0A66C2]/40 hover:bg-[#0A66C2]/5",
       delay: 0.2
     },
     {
-      name: "LeetCode",
-      url: "https://leetcode.com/jiyajahnavi",
-      icon: <Terminal className="w-6 h-6" />,
-      handle: "jiyajahnavi",
-      color: "hover:text-[#FFA116] hover:border-[#FFA116]/40 hover:bg-[#FFA116]/5",
+      name: "GitHub",
+      url: "https://github.com/abdelaziz-lounes",
+      icon: <GithubIcon className="w-6 h-6" />,
+      handle: "abdelaziz-lounes",
+      color: "hover:text-white hover:border-white/40 hover:bg-white/5",
       delay: 0.3
     },
     {
-      name: "Hugging Face",
-      url: "https://huggingface.co/jiyajahnavi",
-      icon: <Hexagon className="w-6 h-6" />,
-      handle: "jiyajahnavi",
-      color: "hover:text-[#FFD21E] hover:border-[#FFD21E]/40 hover:bg-[#FFD21E]/5",
+      name: "Phone",
+      url: "tel:+33611304546",
+      icon: <Phone className="w-6 h-6" />,
+      handle: "+33 6 11 30 45 46",
+      color: "hover:text-primary hover:border-primary/40 hover:bg-primary/5",
       delay: 0.4
     },
     {
-      name: "HackerRank",
-      url: "https://www.hackerrank.com/jiyajahnavi",
-      icon: <TerminalSquare className="w-6 h-6" />,
-      handle: "jiyajahnavi",
-      color: "hover:text-[#2EC866] hover:border-[#2EC866]/40 hover:bg-[#2EC866]/5",
+      name: "Resume",
+      url: "/resume.pdf",
+      icon: <FileText className="w-6 h-6" />,
+      handle: "Download CV (PDF)",
+      color: "hover:text-secondary hover:border-secondary/40 hover:bg-secondary/5",
       delay: 0.5
-    },
-    {
-      name: "CodeChef",
-      url: "https://www.codechef.com/users/jiyajahnavi",
-      icon: <Code2 className="w-6 h-6" />,
-      handle: "jiyajahnavi",
-      color: "hover:text-[#5B4638] hover:border-[#5B4638]/40 hover:bg-[#5B4638]/5",
-      delay: 0.6
     }
   ];
 
@@ -96,7 +79,7 @@ export default function Contact() {
               Let&apos;s <span className="text-gradient">Collaborate</span>
             </h2>
             <p className="text-gray-400 font-light text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
-              Open to discussing AI systems engineering, research opportunities, or building scalable technology.
+              Available now for a full-time AI / ML engineering role (CDI) in Paris or anywhere in France.
             </p>
           </motion.div>
         </div>
@@ -119,16 +102,16 @@ export default function Contact() {
               
               <h3 className="text-3xl font-bold text-white mb-4">Direct Communication</h3>
               <p className="text-gray-400 leading-relaxed mb-10 max-w-md">
-                For professional inquiries, project proposals, or networking. I typically respond within 24-48 hours.
+                For job opportunities, projects or networking. I usually reply within 24 hours.
               </p>
               
               <a 
-                href="mailto:jiyajahnavi01@gmail.com"
+                href="mailto:abdelazizlounes2@gmail.com"
                 className="w-full sm:w-auto px-5 py-4 md:px-8 md:py-5 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 flex items-center justify-between gap-6 group/btn"
               >
                 <div className="flex flex-col">
                   <span className="text-xs font-mono text-primary uppercase tracking-widest mb-1">Email Address</span>
-                  <span className="text-lg font-medium text-white tracking-wide">jiyajahnavi01@gmail.com</span>
+                  <span className="text-base md:text-lg font-medium text-white tracking-wide break-all">abdelazizlounes2@gmail.com</span>
                 </div>
                 <div className="w-10 h-10 rounded-full bg-midnight border border-white/10 flex items-center justify-center group-hover/btn:bg-primary group-hover/btn:border-primary transition-colors">
                   <ExternalLink className="w-4 h-4 text-gray-400 group-hover/btn:text-midnight transition-colors" />
@@ -157,7 +140,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <h4 className="text-white font-medium text-lg">{link.name}</h4>
-                    <span className="text-gray-500 font-mono text-sm">@{link.handle}</span>
+                    <span className="text-gray-500 font-mono text-sm">{link.handle}</span>
                   </div>
                 </div>
                 <ExternalLink className="w-5 h-5 text-gray-500 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
@@ -180,7 +163,7 @@ export default function Contact() {
             System Online
           </div>
           <div className="text-gray-600 text-sm">
-            © {new Date().getFullYear()} Jiya Jahnavi. Designed & Engineered with Precision.
+            © {new Date().getFullYear()} Abdelaziz Lounes. AI & Data Engineer.
           </div>
         </motion.div>
 

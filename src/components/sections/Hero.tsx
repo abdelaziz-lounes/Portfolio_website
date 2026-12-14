@@ -12,9 +12,10 @@ export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [hasVideo, setHasVideo] = useState(true);
   
   useEffect(() => {
-    let mm = gsap.matchMedia();
+    const mm = gsap.matchMedia();
     
     // Parallax effect on scroll only for desktop to prevent video lag on mobile
     mm.add("(min-width: 768px)", () => {
@@ -44,6 +45,12 @@ export default function Hero() {
     };
     
     window.addEventListener('play-hero-video', handlePlayVideo);
+
+    // The video may fail to load before React hydrates (e.g. not uploaded yet)
+    const v = videoRef.current;
+    if (v && (v.error || v.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)) {
+      setHasVideo(false);
+    }
     
     return () => {
       mm.revert();
@@ -75,7 +82,15 @@ export default function Hero() {
           playsInline
           preload="auto"
           disablePictureInPicture
+          onError={() => setHasVideo(false)}
         />
+        {/* Fallback while no video is uploaded to /public/video.mp4 */}
+        {!hasVideo && (
+          <div className="absolute inset-0 flex items-start justify-center pt-24 md:pt-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/profile.jpg" alt="Abdelaziz Lounes" className="w-56 h-56 md:w-80 md:h-80 rounded-full object-cover object-top border border-white/10 shadow-[0_0_80px_rgba(139,90,43,0.45)]" />
+          </div>
+        )}
         {/* Dark overlay with noise - adjusted to be darker at bottom for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/40 to-transparent z-10 pointer-events-none" />
       </div>
@@ -88,7 +103,7 @@ export default function Hero() {
           transition={{ duration: 1.2, delay: 0.8, ease: "easeOut" }}
           className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-2 text-white drop-shadow-2xl"
         >
-          JIYA <span className="text-gradient">JAHNAVI</span>
+          ABDELAZIZ <span className="text-gradient">LOUNES</span>
         </motion.h1>
 
         <motion.h2
@@ -97,8 +112,17 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1.2 }}
           className="text-lg md:text-2xl font-light text-gray-300 mb-6 tracking-wide"
         >
-          AI Engineering Intern <span className="text-primary px-2">|</span> ML Enthusiast | GenAI Developer
+          AI & Data Engineer <span className="text-primary px-2">|</span> GenAI · RAG · Multi-Agent Systems
         </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 1.5 }}
+          className="text-sm md:text-base text-gray-400 mb-4 max-w-2xl"
+        >
+          Master&apos;s in AI · Multi-agent assistant deployed on GCP for 500+ Air France employees · Paris, open to relocation across France
+        </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -106,7 +130,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1.8 }}
           className="flex flex-col sm:flex-row flex-wrap justify-center gap-4 mt-2"
         >
-          <a href="#projects" className="px-6 py-3 rounded-full bg-primary/10 border border-primary/50 text-primary hover:bg-primary hover:text-midnight transition-all duration-300 shadow-[0_0_15px_rgba(0,240,255,0.3)] hover:shadow-[0_0_30px_rgba(0,240,255,0.6)] font-medium tracking-wide text-sm text-center">
+          <a href="#projects" className="px-6 py-3 rounded-full bg-primary/10 border border-primary/50 text-primary hover:bg-primary hover:text-midnight transition-all duration-300 shadow-[0_0_15px_rgba(245,230,211,0.15)] hover:shadow-[0_0_30px_rgba(245,230,211,0.4)] font-medium tracking-wide text-sm text-center">
             View Projects
           </a>
           
@@ -120,6 +144,7 @@ export default function Hero() {
       </div>
 
       {/* Sound Toggle */}
+      {hasVideo && (
       <motion.button
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -130,10 +155,11 @@ export default function Hero() {
       >
         {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5 text-primary glow-primary" />}
       </motion.button>
+      )}
 
       {/* Floating Social Icons (Moving randomly across the entire screen) */}
       <motion.a 
-        href="https://www.linkedin.com/in/jiya-jahnavi/"
+        href="https://www.linkedin.com/in/lounes-abdelaziz"
         target="_blank" rel="noopener noreferrer"
         initial={{ top: "20%", left: "15%" }}
         animate={{ 
@@ -152,7 +178,7 @@ export default function Hero() {
       </motion.a>
 
       <motion.a 
-        href="https://github.com/jiyajahnavi"
+        href="https://github.com/abdelaziz-lounes"
         target="_blank" rel="noopener noreferrer"
         initial={{ top: "60%", right: "15%" }}
         animate={{ 
@@ -170,31 +196,12 @@ export default function Hero() {
         </svg>
       </motion.a>
 
-      <motion.a 
-        href="https://leetcode.com/u/jiyajahnavi"
-        target="_blank" rel="noopener noreferrer"
-        initial={{ bottom: "25%", left: "20%" }}
-        animate={{ 
-          x: ["0vw", "30vw", "10vw", "40vw", "0vw"],
-          y: ["0vh", "-30vh", "-10vh", "-20vh", "0vh"],
-          rotate: [0, 20, -10, 15, 0]
-        }}
-        transition={{ repeat: Infinity, duration: 40, ease: "linear" }}
-        className="absolute z-30 w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(255,161,22,0.3)]"
-        aria-label="LeetCode"
-      >
-        {/* Official LeetCode Logo (Orange) */}
-        <svg viewBox="0 0 24 24" className="w-6 h-6 md:w-8 md:h-8 fill-[#FFA116]">
-          <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z"/>
-        </svg>
-      </motion.a>
-
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 2.5 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:flex flex-col items-center"
       >
         <span className="text-[10px] uppercase tracking-[0.3em] text-gray-500 mb-2 font-mono">Scroll</span>
         <motion.div

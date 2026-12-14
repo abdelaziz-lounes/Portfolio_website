@@ -5,81 +5,51 @@ import { Award, BrainCircuit, Database, CheckCircle2, ShieldCheck, Network, Cpu,
 
 const AI_CERTIFICATIONS = [
   {
-    title: "AI Fluency Framework & Foundations",
+    title: "Introduction to Model Context Protocol (MCP)",
     org: "Anthropic",
-    category: "AI Systems",
-    description: "Explored AI systems thinking, generative AI foundations, and practical AI fluency concepts.",
-    tags: ["AI Systems", "LLMs", "Reasoning", "GenAI"],
-    link: "#",
+    category: "GenAI",
+    description: "Building MCP servers and clients to connect LLMs to tools and data.",
+    tags: ["MCP", "LLMs", "AI Agents"],
+    link: "",
     icon: <BrainCircuit className="w-6 h-6 text-primary" />
   },
   {
-    title: "Generative AI",
-    org: "Infosys Springboard",
-    category: "GenAI",
-    description: "Deep dive into generative models, architectures, and real-world implementations.",
-    tags: ["Generative AI", "LLMs", "Prompt Engineering", "AI Applications"],
-    link: "#",
+    title: "DAG Authoring for Apache Airflow 3",
+    org: "Astronomer",
+    category: "Data Engineering",
+    description: "Designing and orchestrating data pipelines as DAGs with Airflow 3.",
+    tags: ["Airflow", "Orchestration", "ETL"],
+    link: "",
     icon: <Network className="w-6 h-6 text-secondary" />
   },
   {
-    title: "Prompt Engineering",
-    org: "Infosys Springboard",
-    category: "GenAI",
-    description: "Mastered prompt design and interaction strategies for large language models.",
-    tags: ["Prompt Design", "LLMs", "AI Interaction", "GenAI"],
-    link: "#",
+    title: "Analyzing and Visualizing Data with Power BI",
+    org: "Air France",
+    category: "Data Analytics",
+    description: "Data modeling, analysis and dashboards with Power BI.",
+    tags: ["Power BI", "Data Visualization", "Analytics"],
+    link: "",
     icon: <Cpu className="w-6 h-6 text-primary" />
   },
   {
-    title: "Computer Vision",
-    org: "Infosys Springboard",
-    category: "Vision",
-    description: "Comprehensive study of image processing, CNNs, and deep learning for vision.",
-    tags: ["Computer Vision", "CNNs", "Image Processing", "Deep Learning"],
-    link: "#",
-    icon: <ShieldCheck className="w-6 h-6 text-secondary" />
+    title: "Mathematics for Machine Learning and Data Science",
+    org: "Coursera",
+    category: "Machine Learning",
+    description: "Linear algebra, calculus, probability and statistics for ML.",
+    tags: ["Linear Algebra", "Calculus", "Statistics"],
+    link: "",
+    icon: <CheckCircle2 className="w-6 h-6 text-secondary" />
   },
   {
-    title: "Complete Machine Learning with Real World Deployment",
-    org: "Udemy / Online",
-    category: "MLOps",
-    description: "End-to-end machine learning pipeline creation, training, and production deployment.",
-    tags: ["Machine Learning", "Deployment", "Model Training", "Production Systems"],
-    link: "#",
-    icon: <CheckCircle2 className="w-6 h-6 text-primary" />
-  },
-  {
-    title: "DSMP 1",
-    org: "CampusX",
-    category: "Data Science",
-    description: "Foundational data science and machine learning concepts and Python programming.",
-    tags: ["Machine Learning", "Data Science", "Python", "ML Systems"],
-    link: "#",
-    icon: <Award className="w-6 h-6 text-secondary" />
-  },
-  {
-    title: "Prime AI ML",
-    org: "Apna College",
-    category: "AI/ML",
-    description: "Core artificial intelligence and machine learning principles using Python.",
-    tags: ["AI", "ML Foundations", "Python"],
-    link: "#",
-    icon: <BrainCircuit className="w-6 h-6 text-primary" />
-  },
-  {
-    title: "SQL from Beginner to Advanced",
-    org: "Online Curriculum",
-    category: "Database Engineering",
-    description: "Advanced querying, database systems architecture, and query optimization.",
-    tags: ["SQL", "Database Systems", "Query Optimization", "Data Engineering"],
-    link: "#",
-    icon: <Database className="w-6 h-6 text-secondary" />
+    title: "Databases and SQL for Data Science with Python",
+    org: "IBM",
+    category: "Databases",
+    description: "Querying relational databases with SQL and Python.",
+    tags: ["SQL", "Python", "Databases"],
+    link: "",
+    icon: <Database className="w-6 h-6 text-primary" />
   }
 ];
-
-
-
 
 export default function Certifications() {
   return (
@@ -108,7 +78,7 @@ export default function Certifications() {
               Certifications & <span className="text-gradient">Learning</span>
             </h2>
             <p className="text-gray-400 font-light text-lg max-w-3xl mx-auto leading-relaxed">
-              Continuous exploration across AI systems, machine learning, backend engineering, computer vision, and generative AI.
+              Courses that back my work in generative AI, data engineering and machine learning.
             </p>
           </motion.div>
         </div>
@@ -121,7 +91,7 @@ export default function Certifications() {
             viewport={{ once: true }}
             className="text-2xl font-bold text-white mb-10 flex items-center gap-3 border-b border-white/10 pb-4 inline-flex pr-12"
           >
-            <BrainCircuit className="text-primary w-6 h-6" /> AI & GenAI Vault
+            <BrainCircuit className="text-primary w-6 h-6" /> Certifications
           </motion.h3>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

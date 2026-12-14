@@ -6,9 +6,8 @@ import { Menu, X } from "lucide-react";
 import clsx from "clsx";
 
 const NAV_ITEMS = [
-  "Home", "About","Experience", "Projects", "Education", "Skills",  
-  "Hackathons", "Achievements", "Certifications", 
-  "Contact"
+  "Home", "About", "Experience", "Projects", "Skills",
+  "Education", "Certifications", "Contact"
 ];
 
 export default function Navbar() {
@@ -21,8 +20,8 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 50);
       
       // Simple section tracking
-      const sections = NAV_ITEMS.map(item => item.toLowerCase());
-      for (const section of sections.reverse()) {
+      const sections = NAV_ITEMS.map(item => item.toLowerCase()).reverse();
+      for (const section of sections) {
         const element = document.getElementById(section);
         if (element && window.scrollY >= element.offsetTop - 200) {
           setActiveSection(section.charAt(0).toUpperCase() + section.slice(1));

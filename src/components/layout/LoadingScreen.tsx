@@ -71,7 +71,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            J<span className="text-primary">J</span>
+            A<span className="text-primary">L</span>
           </motion.div>
         </div>
       </div>

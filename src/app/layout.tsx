@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jiya Jahnavi | AI Engineer & ML Developer",
-  description: "Futuristic Cinematic Personal Portfolio of Jiya Jahnavi - AI Engineer, ML Developer, Generative AI Enthusiast.",
+  title: "Abdelaziz Lounes | AI & Data Engineer",
+  description: "Portfolio of Abdelaziz Lounes, AI & Machine Learning engineer in Paris: generative AI, RAG, multi-agent systems and MLOps.",
 };
 
 export default function RootLayout({

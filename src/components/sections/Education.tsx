@@ -10,56 +10,55 @@ gsap.registerPlugin(ScrollTrigger);
 
 const EDUCATION = [
   {
-    id: "btech",
-    institution: "Amity University, Greater Noida",
-    degree: "B.Tech in Computer Science & Engineering",
-    year: "2023 - 2027 (Expected)",
-    category: "Higher Education / AI Systems Engineering",
+    id: "master",
+    institution: "Université Paris 8",
+    degree: "Master's in Artificial Intelligence Engineering (Bac+5)",
+    year: "2024 – 2026",
+    board: "",
+    category: "Graduate · Artificial Intelligence",
     icon: <Network className="w-8 h-8 text-primary" />,
-    narrative: "The transformation into an AI systems engineer focused on scalable intelligent systems, generative AI, and advanced software engineering.",
+    narrative: "Specialized in AI engineering, completed alongside a work-study position as AI Engineer at Air France.",
     focus: [
-      "Large Language Models",
+      "Generative AI & LLMs",
       "Retrieval-Augmented Generation",
       "Machine Learning",
       "Deep Learning",
-      "Backend Infrastructure",
-      "AI Systems Engineering",
-      "Agentic AI Systems",
-      "Research-oriented development"
+      "NLP",
+      "MLOps"
     ],
-    involvement: ["Hackathons", "Internships", "AI Projects", "Competitive Programming", "Open Source", "Research Exploration"]
+    involvement: ["Work-study at Air France", "Generative AI Hackathon Finalist", "End-to-end AI projects"]
   },
   {
-    id: "12th",
-    institution: "Acme Public School, Muzaffarpur",
-    degree: "Class 12th",
-    year: "2022 - 2023",
-    board: "CBSE",
-    category: "Senior Secondary Education",
+    id: "m1",
+    institution: "Université de Tizi Ouzou",
+    degree: "Master 1 in Intelligent Computer Systems",
+    year: "2023 – 2024",
+    board: "",
+    category: "Graduate · Intelligent Systems",
     icon: <Workflow className="w-8 h-8 text-secondary" />,
-    narrative: "The transition toward technical exploration, analytical reasoning, and engineering-focused curiosity.",
+    narrative: "First year of a Master's focused on intelligent systems and applied artificial intelligence.",
     focus: [
-      "Growing interest in technology",
-      "Problem-solving",
-      "Analytical thinking",
-      "Technical foundations"
+      "Intelligent Systems",
+      "Machine Learning",
+      "Data Analysis",
+      "Algorithms"
     ],
     involvement: []
   },
   {
-    id: "10th",
-    institution: "Acme Public School, Muzaffarpur",
-    degree: "Class 10th",
-    year: "2020 - 2021",
-    board: "CBSE",
-    category: "Foundational Education",
+    id: "licence",
+    institution: "Université de Boumerdes",
+    degree: "Bachelor's in Computer Science",
+    year: "2020 – 2023",
+    board: "",
+    category: "Undergraduate · Computer Science",
     icon: <Library className="w-8 h-8 text-gray-400" />,
-    narrative: "The foundation of discipline, curiosity, learning, creativity, and structured thinking.",
+    narrative: "Foundations of computer science, software engineering and databases.",
     focus: [
-      "Academic foundations",
-      "Learning curiosity",
-      "Early analytical development",
-      "Disciplined growth"
+      "Programming",
+      "Software Engineering",
+      "Databases",
+      "Web Development"
     ],
     involvement: []
   }
@@ -116,7 +115,7 @@ export default function Education() {
               Education <span className="text-gradient"></span>
             </h2>
             <p className="text-gray-400 font-light text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-              From foundational learning to building intelligent AI systems through continuous exploration, engineering, and research-driven curiosity.
+              From computer science foundations to a Master's in Artificial Intelligence.
             </p>
           </motion.div>
         </div>

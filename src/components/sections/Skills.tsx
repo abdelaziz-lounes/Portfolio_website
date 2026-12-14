@@ -6,39 +6,39 @@ import { Network, BrainCircuit, Eye, Terminal, TestTube2, LineChart, Cloud } fro
 
 const SKILL_DOMAINS = [
   {
-    id: "ml",
-    title: "Machine Learning & AI",
+    id: "genai",
+    title: "LLM Engineering & GenAI",
     icon: <BrainCircuit className="w-5 h-5 text-primary" />,
     color: "primary",
-    nodes: ["Machine Learning", "Deep Learning", "NLP", "Generative AI", "RAG", "Agentic AI", "Data Analytics"],
-    description: "Architecting predictive systems, large language models, and autonomous AI agents.",
+    nodes: ["AI Agents", "Multi-Agent Orchestration", "RAG", "Prompt Engineering", "LangChain", "LangGraph", "MCP", "Ollama"],
+    description: "Building agents, RAG pipelines and LLM applications that run in production.",
     position: "left"
   },
   {
-    id: "cv",
-    title: "Computer Vision",
+    id: "nlp",
+    title: "NLP & Vector Search",
     icon: <Eye className="w-5 h-5 text-secondary" />,
     color: "secondary",
-    nodes: ["OpenCV", "MediaPipe", "Computer Vision"],
-    description: "Engineering real-time visual intelligence and tracking systems.",
+    nodes: ["NLP", "Embeddings", "Hugging Face", "Transformers", "Sentence-Transformers", "Qdrant", "Chroma", "FAISS"],
+    description: "Embedding, indexing and retrieving documents for grounded answers.",
     position: "right"
   },
   {
-    id: "backend",
-    title: "Programming & Backend",
-    icon: <Terminal className="w-5 h-5 text-primary" />,
+    id: "ml",
+    title: "Machine Learning",
+    icon: <TestTube2 className="w-5 h-5 text-primary" />,
     color: "primary",
-    nodes: ["Python", "FastAPI", "Pydantic", "APIs", "SQL", "Git"],
-    description: "Building scalable infrastructure and secure data pipelines.",
+    nodes: ["PyTorch", "TensorFlow", "Keras", "Scikit-learn", "XGBoost", "OpenCV", "SHAP", "Feature Engineering"],
+    description: "Training, evaluating and explaining ML and deep learning models.",
     position: "left"
   },
   {
-    id: "frameworks",
-    title: "AI Frameworks",
-    icon: <TestTube2 className="w-5 h-5 text-secondary" />,
+    id: "mlops",
+    title: "Backend & MLOps",
+    icon: <Terminal className="w-5 h-5 text-secondary" />,
     color: "secondary",
-    nodes: ["LangChain", "Hugging Face", "PyTorch", "Scikit-learn"],
-    description: "Orchestrating model workflows and deep learning operations.",
+    nodes: ["Docker", "GitHub Actions", "GitLab CI", "FastAPI", "MLflow", "Airflow", "Redis", "Git"],
+    description: "Shipping models behind APIs with CI/CD, tracking and orchestration.",
     position: "right"
   },
   {
@@ -46,17 +46,17 @@ const SKILL_DOMAINS = [
     title: "Data Science",
     icon: <LineChart className="w-5 h-5 text-primary" />,
     color: "primary",
-    nodes: ["Pandas", "NumPy", "Matplotlib", "Seaborn"],
-    description: "Analyzing, manipulating, and visualizing complex datasets.",
+    nodes: ["Pandas", "NumPy", "SciPy", "Statsmodels", "Matplotlib", "Seaborn", "Plotly", "Power BI"],
+    description: "Analyzing, modeling and visualizing data.",
     position: "left"
   },
   {
     id: "cloud",
-    title: "Cloud & DevOps",
+    title: "Cloud & Data",
     icon: <Cloud className="w-5 h-5 text-secondary" />,
     color: "secondary",
-    nodes: ["Docker", "AWS"],
-    description: "Deploying distributed and containerized architectures.",
+    nodes: ["GCP", "Vertex AI", "BigQuery", "AWS", "Snowflake", "Spark", "SQL", "MongoDB"],
+    description: "Deploying on the cloud and building data pipelines.",
     position: "right"
   },
 ];

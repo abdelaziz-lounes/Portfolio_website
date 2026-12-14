@@ -1,12 +1,4 @@
-# 🚀 Cinematic AI Engineering Portfolio
-
-<div align="center">
-  <a href="https://github.com/jiyajahnavi/AI-Portfolio/raw/main/public/video.mp4">
-    <img src="https://github.com/jiyajahnavi/AI-Portfolio/preview.png" alt="Portfolio Preview" width="100%" />
-  </a>
-  <br />
-  <i>Click the image above to watch the Cinematic AI Engineering Portfolio Preview</i>
-</div>
+# Abdelaziz Lounes · AI & Data Engineer Portfolio
 
 > A premium, futuristic, and immersive web experience designed specifically for AI Systems Engineers, Machine Learning Developers, and Generative AI Enthusiasts.
 
@@ -62,12 +54,10 @@ The architecture is strictly modularized into isolated semantic components locat
 ### 1. The HUD Hero (`Hero.tsx`)
 A cinematic introduction featuring GSAP-style parallax scrolling, animated particle backgrounds, and a staggered typography entrance. It includes glowing Call-To-Action buttons that intercept routing for smooth, layout-preserving navigation.
 
-### 2. 3D Projects Flipbook (`Projects.tsx`)
-The crown jewel of the portfolio. Instead of standard grids, projects are presented as a **spine-anchored 3D flipbook**.
-- Uses `framer-motion` 3D transforms (`rotateY`, `perspective`).
-- Dynamic state management tracking active pages.
-- Embedded action buttons (Live Demo & Source Code).
-- Data-driven rendering via the `BOOK_PAGES` constant array.
+### 2. Projects (`Projects.tsx`)
+A featured project followed by a card grid, with animated category filters and a details modal for each project.
+- Data-driven rendering via the `PROJECTS` array at the top of the file.
+- Each project can link to code (`githubUrl`), a demo (`liveUrl`) or be marked `confidential`.
 
 ### 3. Neural Node Skills (`Skills.tsx`)
 An interactive neural-network visualization of technical skills. Skills are grouped into modular "domains" (AI Systems, MLOps, Backend, etc.) that expand and reveal sub-routines upon hovering, simulating a data-retrieval interface.
@@ -90,11 +80,7 @@ The aesthetic is specifically tuned to feel like an **AI Research Terminal** or 
 
 To spin up the portfolio locally and modify the data matrices:
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/jiyajahnavi/portfolio.git
-   cd portfolio
-   ```
+1. **Clone the repository** and `cd` into it.
 
 2. **Install dependencies:**
    ```bash
@@ -113,10 +99,16 @@ To spin up the portfolio locally and modify the data matrices:
 
 ## 📝 Configuration & Customization
 
-To swap out my data for yours, navigate to the respective component files in `src/components/sections/`. 
+To change the content, navigate to the respective component files in `src/components/sections/`. 
 All content (Projects, Experience, Skills) is driven by constant arrays at the top of each file. Simply replace the text strings, image URLs, and GitHub links in the arrays, and the UI will automatically adapt and animate the new data!
 
+### Hero video
+Put your video at `public/video.mp4`. Until it exists, the hero shows `public/profile.jpg` instead.
+
+### Chatbot
+The chatbot needs a `GEMINI_API_KEY` environment variable (e.g. in `.env.local` or your Vercel project settings). Its knowledge base is the system prompt in `src/app/api/chat/route.ts`.
+
 ---
-*System Initialized. Ready for deployment.*
+Based on the [AI-Portfolio](https://github.com/jiyajahnavi/AI-Portfolio) template by Jiya Jahnavi.
 
 

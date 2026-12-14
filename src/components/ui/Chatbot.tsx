@@ -16,7 +16,7 @@ export default function Chatbot() {
     {
       id: "1",
       role: "assistant",
-      content: "Hello! I am MY AI, Jiya's personal portfolio assistant. How can I help you learn more about her skills or projects?",
+      content: "Hi! I'm Abdelaziz's portfolio assistant. Ask me about his experience, projects or skills.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -111,7 +111,7 @@ export default function Chatbot() {
                   <Bot className="w-4 h-4 text-primary" />
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-sm">MY AI</h3>
+                  <h3 className="text-white font-bold text-sm">Ask my AI</h3>
                   <p className="text-xs text-primary font-mono tracking-widest uppercase">System Online</p>
                 </div>
               </div>
@@ -160,7 +160,7 @@ export default function Chatbot() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="Ask me about Jiya..."
+                  placeholder="Ask me about Abdelaziz..."
                   className="w-full bg-black/30 border border-white/10 rounded-full py-3 pl-4 pr-12 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-primary/50 transition-colors"
                 />
                 <button

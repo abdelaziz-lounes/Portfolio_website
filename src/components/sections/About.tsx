@@ -61,32 +61,36 @@ export default function About() {
                 About Me
               </div>
               
-              <p className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                I’m a final year B.Tech Computer Science student at Amity University and currently working as an AI Engineering Intern at Infosys.
-                <br></br>
-                I love building AI projects and learning new technologies. My main interests are Machine Learning, Deep Learning, Computer Vision, Generative AI and NLP. 
-           <br></br>
-           I have participated in 10+ hackathons, where I won multiple competitions and became a finalist in several events. I also built projects like PatternLab AI, AgentSpace, nanoJEPA, and a Sign Language Recognition System.
-           <br></br>
-           I’m also a 5-star coder on HackerRank and ranked in the top 29% on LeetCode with a contest rating of 1566.
-           <br></br>
-           I enjoy solving real-world problems using technology and creating smart applications that can help people in everyday life.
-           </p> </div>
+              <div className="text-gray-400 text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 space-y-5">
+                <p>
+                  I&apos;m an <span className="text-white">AI & Machine Learning engineer</span> based in Paris, with a Master&apos;s degree in Artificial Intelligence Engineering from Université Paris 8.
+                </p>
+                <p>
+                  At <span className="text-white">Air France</span> (internship, then work-study), I worked in a team of six on the multi-agent orchestration of an internal AI assistant. It answers employee questions from 3 document bases (5,000 documents) and runs on GCP for 500+ users, with 97% precision and cited sources in every answer. I also helped design the RAG pipeline of a platform that detects non-compliance with IATA, EASA and ICAO rules.
+                </p>
+                <p>
+                  My work covers generative AI (agents, RAG, MCP), Machine Learning and Deep Learning, MLOps and data. I&apos;m used to Agile teams and to working closely with business teams.
+                </p>
+                <p>
+                  I speak French, English (C1), Arabic (C1), Kabyle (native), Turkish (B1) and some Italian. Outside work: travel, weight training and design.
+                </p>
+              </div>
+            </div>
             
             {/* HUD Stats/Focus Column */}
             <div className="w-full lg:w-72 glass p-6 rounded-2xl border border-white/5 relative overflow-hidden shrink-0">
               <div className="absolute inset-0 bg-gradient-to-b from-midnight/80 to-transparent pointer-events-none" />
               <div className="relative z-10 space-y-4">
-                <span className="text-xs font-mono text-gray-500 uppercase tracking-widest block mb-6">Core Interest</span>
+                <span className="text-xs font-mono text-gray-500 uppercase tracking-widest block mb-6">Core Focus</span>
                 {[
-                  "Large Language Models",
+                  "Multi-Agent Orchestration",
                   "Retrieval-Augmented Gen",
-                  "AI Systems Engineering",
+                  "LLM Engineering & MCP",
+                  "MLOps & CI/CD",
                   "Machine Learning",
-                  "Computer Vision",
-                  "Agentic AI Systems",
-                  "Natural Language Processing",
-                  "Neural Networks"
+                  "Deep Learning",
+                  "Cloud AI (GCP / Vertex AI)",
+                  "Data Engineering & ETL"
                 ].map((item, i) => (
                   <div key={item} className="flex items-center gap-3 text-sm font-mono text-gray-300">
                     <Activity className="w-3 h-3 text-secondary" /> {item}

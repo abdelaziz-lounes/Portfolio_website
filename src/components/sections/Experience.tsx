@@ -23,56 +23,59 @@ type ExperienceData = {
 
 const EXPERIENCE: ExperienceData[] = [
   {
-    role: "AI Intern",
-    company: "Infosys",
-    duration: "June'26 - July'26",
-    category: "AI Engineering ",
+    role: "AI Engineer",
+    company: "Air France · Work-study",
+    duration: "Oct 2025 – Oct 2026 · Paris",
+    category: "GenAI & Multi-Agent Systems",
     icon: <Network className="w-8 h-8 text-primary" />,
-    description: "Hands-on exposure to enterprise-level AI workflows, scalable engineering environments, and practical AI system integration.",
+    description: "Worked in a team of six on the multi-agent orchestration of an AI assistant that answers employee questions from 3 internal document bases (5,000 documents), deployed on GCP for 500+ employees.",
     highlights: [
-      "AI-driven workflows",
-      "Enterprise engineering exposure",
-      "Backend systems",
-      "Scalable architecture understanding",
-      "Problem-solving in production environments",
-      "Collaborative engineering"
+      "Multi-agent orchestration of an internal AI assistant over 3 document bases (5,000 docs)",
+      "Helped deploy it on GCP for 500+ employees: 97% precision, cited sources in every answer, access limited by each user's permissions",
+      "Helped design the RAG pipeline of a platform that detects non-compliance with IATA, EASA and ICAO rules: document import, indexing and search",
+      "Helped put automated document processing into production and answered business teams' technical questions during acceptance testing"
     ],
-    tech: ["Python", "AI Systems", "APIs", "Backend Engineering", "ML Workflows"]
+    tech: ["Python", "GCP", "Cloud Run", "Vertex AI", "Vector Search", "MCP", "GitHub Actions", "Docker"]
   },
   {
-    role: "Machine Learning Intern",
-    company: "RYM Grenergy Pvt Ltd",
-    duration: "April'26 - May'26",
-    category: "Machine Learning ",
-    icon: <LineChart className="w-8 h-8 text-secondary" />,
-    description: "Working on machine learning-driven systems, data-focused workflows, and analytical engineering approaches.",
+    role: "AI & Data Governance Engineer",
+    company: "Air France · Internship",
+    duration: "Jun 2025 – Oct 2025 · Paris",
+    category: "LLM & NLP",
+    icon: <BrainCircuit className="w-8 h-8 text-secondary" />,
+    description: "Built and tested a prototype conversational assistant to make search easier in DOK, Air France's internal document base.",
     highlights: [
-      "Machine learning workflows",
-      "Data-driven systems",
-      "Analytics",
-      "Predictive modeling",
-      "Technical experimentation",
-      "Applied ML engineering"
+      "Built and tested a conversational assistant prototype for DOK, the internal document base",
+      "Reorganized hundreds of documentation pages (classification, metadata, chunking) to improve answers and source traceability",
+      "Helped design an AI assistant for drafting internal documents"
     ],
-    tech: ["Python", "Machine Learning", "Data Analysis", "Predictive Systems"]
+    tech: ["Python", "LLM", "NLP", "Metadata", "Chunking"]
   },
-
   {
-    role: "Open Source Contributor",
-    company: "GirlScript Summer of Code (GSSOC) 2025",
-    duration: "Summer 2025",
-    category: "Open Source Development ",
-    icon: <GitMerge className="w-8 h-8 text-secondary" />,
-    description: "Actively contributing to collaborative open-source ecosystems through development, problem solving, contribution workflows, and community-driven engineering.",
+    role: "Web Developer",
+    company: "ArinaShoe · Freelance",
+    duration: "Apr 2024 – Sep 2024 · Remote",
+    category: "Full-Stack Development",
+    icon: <LayoutTemplate className="w-8 h-8 text-primary" />,
+    description: "Built the web interface in Angular, integrated a Spring Boot API for order management, and improved the UX/UI.",
     highlights: [
-      "Open-source collaboration",
-      "Git workflows",
-      "Contribution-based development",
-      "Community participation",
-      "Debugging and issue solving",
-      "Scalable collaborative engineering"
+      "Built the web interface in Angular",
+      "Integrated a Spring Boot REST API for order management",
+      "Improved the UX/UI"
     ],
-    tech: ["Git", "GitHub", "JavaScript", "React", "APIs", "Backend Systems"]
+    tech: ["Angular", "Spring Boot", "Java", "REST API"]
+  },
+  {
+    role: "Front-end Developer",
+    company: "Office National de la Météorologie · Internship",
+    duration: "Jun 2022 – Sep 2022 · Algiers",
+    category: "Front-end",
+    icon: <Code2 className="w-8 h-8 text-secondary" />,
+    description: "Helped build a tool that automates the production of weather bulletins, with a React.js interface.",
+    highlights: [
+      "Built the React.js interface of a tool that automates weather bulletin production"
+    ],
+    tech: ["React.js", "JavaScript"]
   }
 ];
 
