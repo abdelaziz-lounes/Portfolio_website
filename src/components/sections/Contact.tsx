@@ -60,7 +60,7 @@ export default function Contact() {
       {/* Background Ambience */}
       <div className="absolute inset-0 pointer-events-none z-0">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-midnight to-midnight opacity-50 blur-[120px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(245,230,211,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(245,230,211,0.02)_1px,transparent_1px)] bg-[size:50px_50px] opacity-30" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(87,189,218,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(87,189,218,0.02)_1px,transparent_1px)] bg-[size:50px_50px] opacity-30" />
       </div>
 
       <div className="max-w-6xl mx-auto w-full relative z-10">

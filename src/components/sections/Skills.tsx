@@ -228,12 +228,12 @@ export default function Skills() {
           {/* Background Core Glow */}
           <div className="absolute inset-0 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
           
-          <svg viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`} className="w-full h-full drop-shadow-[0_0_30px_rgba(245,230,211,0.15)] overflow-visible">
+          <svg viewBox={`0 0 ${SVG_SIZE} ${SVG_SIZE}`} className="w-full h-full drop-shadow-[0_0_30px_rgba(87,189,218,0.15)] overflow-visible">
             <defs>
               <linearGradient id="heroPolygonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="rgba(245,230,211,0.4)" />
-                <stop offset="50%" stopColor="rgba(245,230,211,0.1)" />
-                <stop offset="100%" stopColor="rgba(139,90,43,0.4)" />
+                <stop offset="0%" stopColor="rgba(87,189,218,0.4)" />
+                <stop offset="50%" stopColor="rgba(87,189,218,0.1)" />
+                <stop offset="100%" stopColor="rgba(139,124,246,0.4)" />
               </linearGradient>
               <filter id="heroGlow">
                 <feGaussianBlur stdDeviation="15" result="coloredBlur"/>
@@ -279,10 +279,10 @@ export default function Skills() {
               style={{ transformOrigin: 'center' }}
               points={dataPoints}
               fill="url(#heroPolygonGrad)"
-              stroke="rgba(245,230,211,0.8)"
+              stroke="rgba(87,189,218,0.8)"
               strokeWidth="4"
               filter="url(#heroGlow)"
-              className="drop-shadow-[0_0_20px_rgba(245,230,211,0.5)] cursor-crosshair hover:fill-primary/20 transition-colors duration-500"
+              className="drop-shadow-[0_0_20px_rgba(87,189,218,0.5)] cursor-crosshair hover:fill-primary/20 transition-colors duration-500"
             />
 
             {/* Interactive Vertices */}
@@ -309,7 +309,7 @@ export default function Skills() {
                     cy={y}
                     r={isActive ? 25 : 0}
                     fill="none"
-                    stroke={domain.color === 'primary' ? 'rgba(245,230,211,0.8)' : 'rgba(139,90,43,0.8)'}
+                    stroke={domain.color === 'primary' ? 'rgba(87,189,218,0.8)' : 'rgba(139,124,246,0.8)'}
                     strokeWidth="3"
                     className="transition-all duration-300 pointer-events-none"
                     animate={isActive ? { scale: [1, 1.2, 1], opacity: [0.8, 0, 0.8] } : {}}
@@ -321,7 +321,7 @@ export default function Skills() {
                     cx={x}
                     cy={y}
                     r={isActive ? 12 : 8}
-                    fill={domain.color === 'primary' ? '#F5E6D3' : '#8B5A2B'}
+                    fill={domain.color === 'primary' ? '#57bdda' : '#8b7cf6'}
                     className={`transition-all duration-300 pointer-events-none ${isActive ? 'drop-shadow-[0_0_15px_rgba(255,255,255,1)]' : 'drop-shadow-lg'} ${isOtherActive ? 'opacity-30' : 'opacity-100'}`}
                   />
                 </g>
@@ -331,7 +331,7 @@ export default function Skills() {
 
           {/* Center Hub */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none">
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/80 border-2 border-primary/50 flex items-center justify-center backdrop-blur-xl shadow-[0_0_50px_rgba(245,230,211,0.3)]">
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/80 border-2 border-primary/50 flex items-center justify-center backdrop-blur-xl shadow-[0_0_50px_rgba(87,189,218,0.3)]">
               <Network className="w-6 h-6 md:w-8 md:h-8 text-primary animate-pulse" />
               <div className="absolute inset-[-10px] rounded-full border border-primary/30 border-dashed animate-[spin_10s_linear_infinite]" />
               <div className="absolute inset-[-20px] rounded-full border border-secondary/30 border-dashed animate-[spin_15s_linear_infinite_reverse]" />

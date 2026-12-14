@@ -55,8 +55,8 @@ export default function Navbar() {
           className={clsx(
             "pointer-events-auto w-full max-w-6xl flex items-center justify-between gap-4 rounded-full border pl-2 pr-2 py-2 backdrop-blur-xl transition-all duration-300",
             isScrolled
-              ? "bg-[#0d0c12]/90 border-primary/20 shadow-[0_10px_40px_rgba(0,0,0,0.65),0_0_0_1px_rgba(245,230,211,0.05)]"
-              : "bg-[#0d0c12]/70 border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+              ? "bg-[#0a0e20]/90 border-primary/25 shadow-[0_10px_40px_rgba(0,0,0,0.65),0_0_0_1px_rgba(87,189,218,0.05)]"
+              : "bg-[#0a0e20]/70 border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
           )}
         >
           {/* Brand */}
@@ -66,11 +66,11 @@ export default function Navbar() {
             className="flex items-center gap-2.5 shrink-0"
             aria-label="Back to top"
           >
-            <span className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-secondary text-midnight font-extrabold text-sm flex items-center justify-center shadow-[0_0_18px_rgba(245,230,211,0.35)]">
+            <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary text-midnight font-mono font-bold text-sm flex items-center justify-center shadow-[0_0_18px_rgba(87,189,218,0.35)]">
               AL
             </span>
             <span className="hidden sm:block text-sm font-semibold tracking-tight text-white">
-              Abdelaziz<span className="text-primary">.</span>
+              Abdelaziz Lounes
             </span>
           </a>
 
@@ -84,17 +84,18 @@ export default function Navbar() {
                   href={`#${item.toLowerCase()}`}
                   onClick={(e) => handleNavClick(e, item.toLowerCase())}
                   className={clsx(
-                    "relative px-3.5 py-2 rounded-full text-[13px] font-medium transition-colors duration-200",
-                    active ? "text-midnight" : "text-gray-300 hover:text-white hover:bg-white/5"
+                    "relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[13px] font-mono lowercase transition-colors duration-200",
+                    active ? "text-primary" : "text-gray-400 hover:text-white hover:bg-white/5"
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="navbar-indicator"
-                      className="absolute inset-0 rounded-full bg-primary shadow-[0_0_20px_rgba(245,230,211,0.35)]"
+                      className="absolute inset-0 rounded-full bg-primary/10 border border-primary/30 shadow-[0_0_20px_rgba(87,189,218,0.2)]"
                       transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                     />
                   )}
+                  {active && <span className="relative z-10 w-1.5 h-1.5 rounded-full bg-primary" />}
                   <span className="relative z-10">{item}</span>
                 </a>
               );
@@ -110,7 +111,7 @@ export default function Navbar() {
                 "hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-300 border",
                 activeSection === "Contact"
                   ? "bg-primary text-midnight border-primary"
-                  : "bg-gradient-to-r from-secondary/80 to-secondary text-white border-secondary hover:from-primary hover:to-primary hover:text-midnight hover:border-primary"
+                  : "bg-gradient-to-r from-primary to-secondary text-midnight border-transparent hover:brightness-110 shadow-[0_0_20px_rgba(139,124,246,0.35)]"
               )}
             >
               Let&apos;s talk <ArrowUpRight className="w-4 h-4" />

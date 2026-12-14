@@ -5,6 +5,21 @@ import { ChevronDown, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { asset } from "@/lib/asset";
 
+const FORMULAS = [
+  { f: "θ ← θ − η∇L(θ)", c: "top-[13%] left-[40%] text-3xl" },
+  { f: "softmax(QKᵀ/√d)·V", c: "top-[22%] right-[8%] text-2xl" },
+  { f: "P(y|x) = Σ P(y|z)P(z|x)", c: "bottom-[18%] left-[38%] text-2xl" },
+  { f: "cos(u, v) = u·v / ‖u‖‖v‖", c: "bottom-[10%] right-[6%] text-xl" },
+  { f: "D_KL(p‖q)", c: "top-[55%] left-[2%] text-xl" },
+];
+
+const STATS = [
+  { value: "500+", label: "Air France users" },
+  { value: "06", label: "AI projects" },
+  { value: "05", label: "Certifications" },
+  { value: "M.Sc.", label: "Artificial Intelligence" },
+];
+
 export default function Hero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
@@ -60,12 +75,15 @@ export default function Hero() {
           src={asset("/video-poster.jpg")}
           alt=""
           aria-hidden
-          className="absolute inset-0 w-full h-full object-cover opacity-20 blur-3xl scale-110"
+          className="absolute inset-0 w-full h-full object-cover opacity-10 blur-3xl scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-midnight/70 via-midnight/80 to-midnight" />
         <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-secondary/25 blur-[140px]" />
         <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-primary/10 blur-[140px]" />
         <div className="absolute inset-0 hero-grid opacity-[0.35]" />
+        {FORMULAS.map(({ f, c }) => (
+          <span key={f} aria-hidden className={`math-float absolute hidden md:block ${c}`}>{f}</span>
+        ))}
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-8 grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-14 items-center">
@@ -84,23 +102,32 @@ export default function Hero() {
             Open to opportunities
           </motion.div>
 
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="text-[11px] md:text-xs font-mono uppercase tracking-[0.25em] text-primary mb-5"
+          >
+            GenAI · RAG · Multi-Agent · MLOps
+          </motion.p>
+
           <motion.h1
             initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 1.1, delay: 0.8, ease: "easeOut" }}
-            className="text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-tighter leading-[0.95] mb-5 text-white"
+            className="text-[3.25rem] sm:text-7xl xl:text-[5.5rem] font-medium tracking-tight leading-[0.95] mb-6 text-white"
           >
-            ABDELAZIZ <br className="hidden lg:block" />
-            <span className="text-gradient">LOUNES</span>
+            Abdelaziz <br className="hidden lg:block" />
+            <span className="text-gradient text-[1.12em]">Lounes.</span>
           </motion.h1>
 
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 1.1 }}
-            className="text-lg md:text-xl font-light text-gray-300 mb-4 tracking-wide"
+            className="text-base md:text-lg font-mono text-gray-300 mb-4"
           >
-            AI & Data Engineer <span className="text-primary px-2">|</span> GenAI · RAG · Multi-Agent Systems
+            <span className="text-primary">▸</span> AI & Data Engineer<span className="inline-block w-2 h-4 md:h-5 ml-1.5 align-middle bg-primary animate-pulse" />
           </motion.h2>
 
           <motion.p
@@ -109,7 +136,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 1.3 }}
             className="text-sm md:text-base text-gray-400 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed"
           >
-            Master&apos;s in AI · Multi-agent assistant deployed on GCP for 500+ Air France employees · Paris, open to relocation across France
+            I design and ship generative-AI systems, RAG pipelines and multi-agent assistants, from prototype to production on GCP. Based in Paris, open to relocation across France.
           </motion.p>
 
           <motion.div
@@ -118,7 +145,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 1.5 }}
             className="flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start gap-3"
           >
-            <a href="#projects" className="px-6 py-3 rounded-full bg-primary text-midnight hover:bg-white transition-all duration-300 shadow-[0_0_30px_rgba(245,230,211,0.25)] font-semibold tracking-wide text-sm text-center">
+            <a href="#projects" className="px-6 py-3 rounded-full bg-[#e9ecf5] text-midnight hover:bg-primary transition-all duration-300 shadow-[0_0_30px_rgba(87,189,218,0.25)] font-semibold tracking-wide text-sm text-center">
               View Projects
             </a>
             <a href="#contact" className="px-6 py-3 rounded-full glass border border-white/15 hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 text-white font-medium tracking-wide text-sm text-center">
@@ -156,6 +183,21 @@ export default function Hero() {
               </svg>
             </a>
           </motion.div>
+
+          <motion.dl
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 2 }}
+            className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 text-left"
+          >
+            {STATS.map(({ value, label }) => (
+              <div key={label} className="bg-[#0a0e20]/90 px-4 py-3">
+                <dt className="sr-only">{label}</dt>
+                <dd className="text-xl md:text-2xl font-semibold text-white">{value}</dd>
+                <dd className="mt-0.5 text-[10px] font-mono uppercase tracking-[0.15em] text-gray-500">{label}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
         {/* Video column: whole frame visible, no cropping */}
@@ -165,7 +207,13 @@ export default function Hero() {
           transition={{ duration: 1.1, delay: 0.5, ease: "easeOut" }}
           className="order-1 lg:order-2 relative"
         >
-          <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/25 via-secondary/20 to-transparent blur-2xl opacity-70" />
+          <div className="absolute -top-4 left-6 z-20 hidden sm:inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0e20]/90 px-3 py-1.5 text-[11px] font-mono text-gray-300 backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" /> multi-agent · gcp
+          </div>
+          <div className="absolute -top-4 right-6 z-20 hidden sm:inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0a0e20]/90 px-3 py-1.5 text-[11px] font-mono text-gray-300 backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-secondary" /> rag · langgraph
+          </div>
+          <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/25 via-secondary/25 to-transparent blur-2xl opacity-70" />
           <div className="relative rounded-3xl p-[1px] bg-gradient-to-br from-primary/50 via-white/10 to-secondary/50 shadow-[0_30px_80px_rgba(0,0,0,0.6)]">
             <div className="relative rounded-[calc(1.5rem-1px)] overflow-hidden bg-black aspect-video">
               {hasVideo ? (
@@ -194,7 +242,12 @@ export default function Hero() {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]/90" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]/90" />
                 <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]/90" />
-                <span className="ml-3 text-[10px] font-mono uppercase tracking-[0.2em] text-white/70">intro.mp4</span>
+                <span className="ml-3 text-[11px] font-mono text-white/75 truncate">abdelaziz@paris · <span className="text-white">~/intro.mp4</span></span>
+                {hasVideo && isPlaying && (
+                  <span className="ml-auto inline-flex items-center gap-1.5 rounded border border-emerald-400/40 bg-emerald-400/10 px-1.5 py-0.5 text-[10px] font-mono uppercase tracking-widest text-emerald-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live
+                  </span>
+                )}
               </div>
 
               {hasVideo && (

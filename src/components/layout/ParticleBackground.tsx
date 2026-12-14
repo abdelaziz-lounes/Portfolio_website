@@ -13,7 +13,7 @@ export default function ParticleBackground() {
           size={4} 
           speed={0.4} 
           opacity={0.5} 
-          color="#f5e6d3" 
+          color="#57bdda" 
         />
         <Sparkles 
           count={100} 
@@ -21,7 +21,7 @@ export default function ParticleBackground() {
           size={3} 
           speed={0.2} 
           opacity={0.3} 
-          color="#8b5a2b" 
+          color="#8b7cf6" 
         />
       </Canvas>
     </div>

@@ -42,7 +42,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
       <div className="relative flex flex-col items-center z-10">
         {/* Liquid floating circles */}
         <motion.div 
-          className="absolute inset-0 w-40 h-40 border-[2px] border-primary/50 bg-gradient-to-br from-primary/20 to-secondary/20 backdrop-blur-md mix-blend-screen shadow-[0_0_50px_rgba(255,42,133,0.4)]"
+          className="absolute inset-0 w-40 h-40 border-[2px] border-primary/50 bg-gradient-to-br from-primary/20 to-secondary/20 backdrop-blur-md mix-blend-screen shadow-[0_0_50px_rgba(87,189,218,0.4)]"
           animate={{ 
             rotate: 360, 
             borderRadius: ["60% 40% 30% 70% / 60% 30% 70% 40%", "30% 60% 70% 40% / 50% 60% 30% 60%", "60% 40% 30% 70% / 60% 30% 70% 40%"] 
@@ -53,7 +53,7 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
           }}
         />
         <motion.div 
-          className="absolute inset-0 w-40 h-40 border-[2px] border-secondary/50 bg-gradient-to-tr from-secondary/10 to-primary/10 backdrop-blur-md mix-blend-screen shadow-[0_0_30px_rgba(255,126,179,0.3)]"
+          className="absolute inset-0 w-40 h-40 border-[2px] border-secondary/50 bg-gradient-to-tr from-secondary/10 to-primary/10 backdrop-blur-md mix-blend-screen shadow-[0_0_30px_rgba(139,124,246,0.3)]"
           animate={{ 
             rotate: -360, 
             borderRadius: ["40% 60% 70% 30% / 40% 50% 60% 50%", "60% 40% 30% 70% / 50% 60% 30% 60%", "40% 60% 70% 30% / 40% 50% 60% 50%"] 

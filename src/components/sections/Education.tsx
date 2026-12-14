@@ -137,7 +137,7 @@ export default function Education() {
                 className="relative group z-10"
               >
                 {/* Timeline Node */}
-                <div className="absolute -left-[41px] md:-left-[73px] top-12 w-5 h-5 rounded-full bg-midnight border-2 border-primary group-hover:bg-primary group-hover:shadow-[0_0_15px_rgba(245,230,211,0.5)] transition-all duration-300 hidden md:block" />
+                <div className="absolute -left-[41px] md:-left-[73px] top-12 w-5 h-5 rounded-full bg-midnight border-2 border-primary group-hover:bg-primary group-hover:shadow-[0_0_15px_rgba(87,189,218,0.5)] transition-all duration-300 hidden md:block" />
 
                 {/* Content Panel */}
                 <div className="flex-1 glass p-6 md:p-8 lg:p-12 rounded-[2rem] border border-white/10 group-hover:border-white/20 transition-all duration-500 relative overflow-hidden">

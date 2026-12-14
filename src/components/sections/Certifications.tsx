@@ -58,7 +58,7 @@ export default function Certifications() {
       {/* Background Neural Network Mesh */}
       <div className="absolute inset-0 pointer-events-none z-0 opacity-20">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[600px] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-midnight to-midnight" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(245,230,211,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(245,230,211,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(87,189,218,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(87,189,218,0.03)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
 
       <div className="relative z-10">
