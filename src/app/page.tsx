@@ -8,7 +8,6 @@ import Experience from "@/components/sections/Experience";
 import Certifications from "@/components/sections/Certifications";
 import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
-import Chatbot from "@/components/ui/Chatbot";
 
 export default function Home() {
   return (
@@ -24,7 +23,6 @@ export default function Home() {
         <div id="certifications" className="bg-midnight relative z-10"><Certifications /></div>
         <div id="contact" className="bg-midnight relative z-10"><Contact /></div>
       </main>
-      <Chatbot />
     </ClientWrapper>
   );
 }

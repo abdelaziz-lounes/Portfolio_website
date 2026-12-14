@@ -20,7 +20,6 @@ graph TD
         UI --> Hero[HUD Hero - GSAP Parallax]
         UI --> Projects[3D Spine Flipbook]
         UI --> Timelines[Vertical Glow Timelines]
-        UI --> ChatUI[Floating Chatbot UI]
     end
     
     subgraph "Animation & Physics Engine"
@@ -29,14 +28,7 @@ graph TD
         Timelines -.-> Framer
     end
 
-    subgraph "Backend AI Layer"
-        ChatUI -->|POST /api/chat| APIRoute["Next.js API Route"]
-        APIRoute -->|System Instruction + Context| GeminiSDK["@google/genai SDK"]
-        GeminiSDK -->|Generate Response| GeminiAPI["Google Gemini 2.5 Flash"]
-    end
-    
     style User fill:#f5e6d3,stroke:#333,stroke-width:2px,color:#0a0a0a
-    style GeminiAPI fill:#8b5a2b,stroke:#f5e6d3,stroke-width:2px
 ```
 
 - **Framework:** Next.js 16.2.6 (App Router + Turbopack)
@@ -105,9 +97,6 @@ All content (Projects, Experience, Skills) is driven by constant arrays at the t
 
 ### Hero video
 Put your video at `public/video.mp4`. Until it exists, the hero shows `public/profile.jpg` instead.
-
-### Chatbot
-The chatbot needs a `GEMINI_API_KEY` environment variable (e.g. in `.env.local` or your Vercel project settings). Its knowledge base is the system prompt in `src/app/api/chat/route.ts`.
 
 ---
 Based on the [AI-Portfolio](https://github.com/jiyajahnavi/AI-Portfolio) template by Jiya Jahnavi.
