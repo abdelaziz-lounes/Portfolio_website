@@ -96,9 +96,12 @@ To change the content, navigate to the respective component files in `src/compon
 All content (Projects, Experience, Skills) is driven by constant arrays at the top of each file. Simply replace the text strings, image URLs, and GitHub links in the arrays, and the UI will automatically adapt and animate the new data!
 
 ### Hero video
-Put your video at `public/video.mp4`. Until it exists, the hero shows `public/profile.jpg` instead.
+The hero plays `public/video.mp4` (falls back to `public/profile.jpg` if the file is removed).
 
 ---
 Based on the [AI-Portfolio](https://github.com/jiyajahnavi/AI-Portfolio) template by Jiya Jahnavi.
 
 
+
+### Deployment (free, GitHub Pages)
+The site is a static export (`output: "export"`). Every push to `main` runs `.github/workflows/deploy.yml`, which builds with `NEXT_PUBLIC_BASE_PATH=/<repo-name>` and publishes `out/` to GitHub Pages. One-time setup: repository **Settings → Pages → Source: GitHub Actions**. Any other static host (Netlify, Vercel, Cloudflare Pages) also works: build with `npm run build` and publish `out/`, without setting `NEXT_PUBLIC_BASE_PATH`.

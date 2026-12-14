@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Mail, MessageSquare, ExternalLink, Phone, FileText } from "lucide-react";
+import { asset } from "@/lib/asset";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -45,7 +46,7 @@ export default function Contact() {
     },
     {
       name: "Resume",
-      url: "/resume.pdf",
+      url: asset("/resume.pdf"),
       icon: <FileText className="w-6 h-6" />,
       handle: "Download CV (PDF)",
       color: "hover:text-secondary hover:border-secondary/40 hover:bg-secondary/5",

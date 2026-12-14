@@ -5,6 +5,7 @@ import { ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import { asset } from "@/lib/asset";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -77,7 +78,7 @@ export default function Hero() {
         <video
           ref={videoRef}
           className="absolute inset-0 w-full h-full object-cover opacity-60 scale-105 transform-gpu will-change-transform"
-          src="/video.mp4"
+          src={asset("/video.mp4")}
           muted={isMuted}
           playsInline
           preload="auto"
@@ -88,7 +89,7 @@ export default function Hero() {
         {!hasVideo && (
           <div className="absolute inset-0 flex items-start justify-center pt-24 md:pt-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/profile.jpg" alt="Abdelaziz Lounes" className="w-56 h-56 md:w-80 md:h-80 rounded-full object-cover object-top border border-white/10 shadow-[0_0_80px_rgba(139,90,43,0.45)]" />
+            <img src={asset("/profile.jpg")} alt="Abdelaziz Lounes" className="w-56 h-56 md:w-80 md:h-80 rounded-full object-cover object-top border border-white/10 shadow-[0_0_80px_rgba(139,90,43,0.45)]" />
           </div>
         )}
         {/* Dark overlay with noise - adjusted to be darker at bottom for text readability */}
@@ -137,7 +138,7 @@ export default function Hero() {
           <a href="#contact" className="px-6 py-3 rounded-full glass border border-white/10 hover:border-secondary/50 hover:bg-secondary/10 transition-all duration-300 text-white font-medium tracking-wide text-sm text-center">
             Contact Me
           </a>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full glass border border-white/10 hover:border-white/50 hover:bg-white/10 transition-all duration-300 text-white font-medium tracking-wide text-sm text-center">
+          <a href={asset("/resume.pdf")} target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-full glass border border-white/10 hover:border-white/50 hover:bg-white/10 transition-all duration-300 text-white font-medium tracking-wide text-sm text-center">
             Download CV
           </a>
         </motion.div>
@@ -168,7 +169,7 @@ export default function Hero() {
           rotate: [0, 10, -5, 8, 0]
         }}
         transition={{ repeat: Infinity, duration: 45, ease: "linear" }}
-        className="absolute z-30 w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(10,102,194,0.4)]"
+        className="absolute z-30 hidden md:flex w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 items-center justify-center hover:bg-white/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(10,102,194,0.4)]"
         aria-label="LinkedIn"
       >
         {/* Official LinkedIn Logo (Blue) */}
@@ -187,7 +188,7 @@ export default function Hero() {
           rotate: [0, -15, 10, -5, 0]
         }}
         transition={{ repeat: Infinity, duration: 50, ease: "linear" }}
-        className="absolute z-30 w-12 h-12 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 flex items-center justify-center hover:bg-white/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+        className="absolute z-30 hidden md:flex w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 items-center justify-center hover:bg-white/20 hover:scale-110 transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)]"
         aria-label="GitHub"
       >
         {/* Official GitHub Logo (White) */}
