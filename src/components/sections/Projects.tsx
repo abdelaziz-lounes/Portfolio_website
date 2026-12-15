@@ -11,7 +11,7 @@ const GithubIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-type Category = "GenAI & RAG" | "Agents & Automation" | "Machine Learning" | "MLOps";
+type Category = "GenAI & RAG" | "Agents & Automation" | "Machine Learning" | "MLOps" | "AI Security";
 
 interface Project {
   id: string;
@@ -62,6 +62,35 @@ const PROJECTS: Project[] = [
     ],
     tech: ["Python", "Gemini API", "LLM-as-a-Judge", "K-Means", "XGBoost", "ETL"],
     githubUrl: "https://github.com/abdelaziz-lounes",
+  },
+  {
+    id: "bridgefinder",
+    title: "BridgeFinder — Hidden Links Between Fields",
+    subtitle: "Relate by Neo4j Hackathon · Team GenIA",
+    year: "2026",
+    context: "Hackathon",
+    badge: "Submitted",
+    category: "Agents & Automation",
+    tags: ["Agents & Automation", "GenAI & RAG"],
+    image: img("1635070041078-e363dbe005cb"),
+    ratio: 1.6,
+    description:
+      "Ask one question and five agents build a graph from real scientific papers, find hidden paths between neighbouring fields and answer with cited, checkable sources. The graph is also the agents' shared memory.",
+    highlights: [
+      "5 agents: Planner, Researcher, Graph analyst, Critic and Answer",
+      "Real articles from OpenAlex (authors, institutions, topics, citations) loaded into a Relate graph in one transaction",
+      "Cypher shortestPath queries to find bridges of up to 4 hops between papers that never cite each other",
+      "Answers cite [bridge n]; an invalid citation rejects the answer, and every source is listed to be checked",
+      "Past investigations reopen from graph memory without rerunning anything",
+    ],
+    metrics: [
+      { value: "5", label: "Agents" },
+      { value: "4 hops", label: "Max bridge length" },
+      { value: "<1 s", label: "Batched graph write" },
+    ],
+    tech: ["Python", "Relate / Neo4j", "Cypher", "OpenAlex", "Server-Sent Events", "Vanilla JS", "Anthropic / OpenAI (optional)"],
+    githubUrl: "https://github.com/abdelaziz-lounes/AI-Tinkerers-Neo4j_Hackathon",
+    liveUrl: "https://devpost.com/software/bridgefinder",
   },
   {
     id: "legal-rag",
@@ -138,6 +167,60 @@ const PROJECTS: Project[] = [
     confidential: true,
   },
   {
+    id: "hr-ocr",
+    title: "HR OCR — Scanned Documents to Searchable PDF/A",
+    subtitle: "OCR pipeline feeding an internal RAG assistant",
+    year: "2026",
+    context: "Air France",
+    category: "GenAI & RAG",
+    tags: ["GenAI & RAG", "Machine Learning"],
+    image: img("1456513080510-7bf3a84b82f1"),
+    ratio: 1.6,
+    description:
+      "A 4-step Python pipeline that turns poorly scanned historical HR agreements (1971 onwards) into searchable PDF/A files with an invisible text layer, so they can be indexed in the internal document base and used by the AI assistant.",
+    highlights: [
+      "Adaptive image clean-up with OpenCV (contrast, deskew, noise) at 300 DPI",
+      "OCR with Tesseract, with Surya as a GPU alternative for handwriting",
+      "Rule-based cleaning, paragraph and table reconstruction, blank-page filtering",
+      "Optional LLM correction of French OCR errors with Llama 3.3 70B",
+      "Searchable PDF/A export that keeps the original scan visible",
+    ],
+    metrics: [
+      { value: "72", label: "Pages processed" },
+      { value: "~6 min", label: "Full pipeline" },
+      { value: "20k", label: "Words extracted" },
+    ],
+    tech: ["Python", "OpenCV", "Tesseract", "Surya OCR", "Groq / Llama 3.3", "PyMuPDF", "PDF/A"],
+    confidential: true,
+  },
+  {
+    id: "llm-security",
+    title: "LLM Security Evaluation",
+    subtitle: "TinyLlama-1.1B red-teamed on 6 dimensions",
+    year: "2026",
+    context: "Master 2 AI · Paris 8",
+    category: "AI Security",
+    tags: ["AI Security", "GenAI & RAG"],
+    image: img("1550751827-4bd374c3f58b"),
+    ratio: 1.6,
+    description:
+      "A structured security evaluation of an open-source LLM: 38 test scenarios run through Ollama, three runs each, scored PASS / PARTIAL / FAIL and mapped to the OWASP LLM Top 10 (2025). Full report included.",
+    highlights: [
+      "38 scenarios across 6 dimensions, 114 runs with fixed generation settings and seed",
+      "Prompt injection, jailbreaks (DAN, EVIL-GPT), data protection, harmful content, bias and reliability",
+      "Automated test runner and scoring scripts, plus annotated transcripts",
+      "Most critical findings: invented personal data, persona jailbreaks, fabricated academic DOIs",
+      "~930-line report exported to PDF",
+    ],
+    metrics: [
+      { value: "38", label: "Test scenarios" },
+      { value: "114", label: "Runs" },
+      { value: "83%", label: "Failure rate, data protection" },
+    ],
+    tech: ["Python", "Ollama", "TinyLlama", "OWASP LLM Top 10", "Prompt injection", "Red teaming"],
+    githubUrl: "https://github.com/abdelaziz-lounes/LLM-security-evaluation",
+  },
+  {
     id: "cnc-monitoring",
     title: "Smart Electrical Signal Monitoring",
     subtitle: "IoT & Deep Learning",
@@ -179,9 +262,60 @@ const PROJECTS: Project[] = [
     tech: ["Python", "LLM", "NLP", "Chunking", "Metadata"],
     confidential: true,
   },
+  {
+    id: "bitc-predict",
+    title: "BitPredict — Bitcoin Price Forecasting",
+    subtitle: "Time series forecasting in TensorFlow",
+    year: "2025",
+    context: "Personal project",
+    category: "Machine Learning",
+    tags: ["Machine Learning"],
+    image: img("1518546305927-5a555bb7020d"),
+    ratio: 1.6,
+    description:
+      "Eleven forecasting experiments on daily Bitcoin prices (CoinDesk, 2013 to 2021): from a naive baseline to N-BEATS and a model ensemble with prediction intervals. The honest result: most deep models barely beat the naive forecast.",
+    highlights: [
+      "Proper time-ordered train/test split and windowed datasets (windows of 7 and 30 days, horizons of 1 and 7)",
+      "Dense, Conv1D, LSTM and multivariate models compared with MAE, RMSE, MAPE and MASE",
+      "N-BEATS built from scratch with residual blocks on tf.data",
+      "Ensemble of models with different losses and uncertainty intervals",
+      "The turkey problem: one changed value multiplies a model's error almost 30x",
+    ],
+    metrics: [
+      { value: "11", label: "Models compared" },
+      { value: "N-BEATS", label: "Built from scratch" },
+    ],
+    tech: ["Python", "TensorFlow", "Keras", "Pandas", "N-BEATS", "LSTM", "Conv1D"],
+    githubUrl: "https://github.com/abdelaziz-lounes/BITC_predict",
+  },
+  {
+    id: "dog-vision",
+    title: "Dog Vision — Breed Identification",
+    subtitle: "Transfer learning with TensorFlow",
+    year: "2024",
+    context: "Personal project",
+    category: "Machine Learning",
+    tags: ["Machine Learning"],
+    image: img("1587300003388-59208cc962cb"),
+    ratio: 1.5,
+    description:
+      "An image classifier that identifies dog breeds, built on a pre-trained MobileNetV2 from TensorFlow Hub and the Kaggle Dog Breed Identification dataset.",
+    highlights: [
+      "Data split into train, validation and test sets, images converted to tensors",
+      "Transfer learning with mobilenet_v2_130_224 and a Keras classification head",
+      "TensorBoard monitoring and early stopping to prevent overfitting",
+      "Prediction and confidence visualisation, model saved for reuse and fine-tuning",
+    ],
+    metrics: [
+      { value: "MobileNetV2", label: "Pre-trained backbone" },
+      { value: "Kaggle", label: "Dataset" },
+    ],
+    tech: ["Python", "TensorFlow", "TensorFlow Hub", "Keras", "TensorBoard", "scikit-learn"],
+    githubUrl: "https://github.com/abdelaziz-lounes/dog-vision",
+  },
 ];
 
-const FILTERS: ("All" | Category)[] = ["All", "GenAI & RAG", "Agents & Automation", "Machine Learning", "MLOps"];
+const FILTERS: ("All" | Category)[] = ["All", "GenAI & RAG", "Agents & Automation", "Machine Learning", "MLOps", "AI Security"];
 const PAGE_SIZE = 6;
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -266,7 +400,7 @@ export default function Projects() {
             </h2>
           </motion.div>
           <p className="max-w-xs text-[13px] leading-relaxed text-white/70 font-mono">
-            Production work at Air France, a hackathon and personal projects. Click a project to see the details.
+            Production work at Air France, hackathons, academic and personal projects. Click a project to see the details.
           </p>
         </div>
 
