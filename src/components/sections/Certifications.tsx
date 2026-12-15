@@ -1,53 +1,129 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Trophy, BrainCircuit, Database, CheckCircle2, ShieldCheck, Network, Cpu, ExternalLink, Play, Code2, Globe, Link2, Users } from "lucide-react";
+import { Trophy, Workflow, BarChart3, Lock, Layers, Wifi, Leaf, Sparkles, BrainCircuit, Database, CheckCircle2, ShieldCheck, Network, Cpu, ExternalLink, Play, Code2, Globe, Link2, Users } from "lucide-react";
 
 const AI_CERTIFICATIONS = [
   {
-    title: "Introduction to Model Context Protocol (MCP)",
-    org: "Anthropic",
-    category: "GenAI",
-    description: "Building MCP servers and clients to connect LLMs to tools and data.",
-    tags: ["MCP", "LLMs", "AI Agents"],
-    link: "",
-    icon: <BrainCircuit className="w-6 h-6 text-primary" />
-  },
-  {
     title: "DAG Authoring for Apache Airflow 3",
     org: "Astronomer",
+    date: "Dec 2025",
     category: "Data Engineering",
     description: "Designing and orchestrating data pipelines as DAGs with Airflow 3.",
     tags: ["Airflow", "Orchestration", "ETL"],
+    credentialId: "",
     link: "",
     icon: <Network className="w-6 h-6 text-secondary" />
   },
   {
-    title: "Analyzing and Visualizing Data with Power BI",
+    title: "Apache Airflow 3 Fundamentals",
+    org: "Astronomer",
+    date: "Dec 2025",
+    category: "Data Engineering",
+    description: "Core concepts of Apache Airflow 3: scheduling, tasks, DAGs and workflow monitoring.",
+    tags: ["Airflow", "Workflows", "Scheduling"],
+    credentialId: "",
+    link: "",
+    icon: <Workflow className="w-6 h-6 text-primary" />
+  },
+  {
+    title: "Introduction to Model Context Protocol",
+    org: "Anthropic",
+    date: "Dec 2025",
+    category: "GenAI",
+    description: "Building MCP servers and clients to connect LLMs to tools and data.",
+    tags: ["MCP", "LLMs", "AI Agents"],
+    credentialId: "quaszrhghsu8",
+    link: "",
+    icon: <BrainCircuit className="w-6 h-6 text-primary" />
+  },
+  {
+    title: "AI Fluency for Students",
+    org: "Anthropic",
+    date: "Dec 2025",
+    category: "GenAI",
+    description: "Certificate of completion on working with AI effectively, critically and responsibly.",
+    tags: ["AI Fluency", "Generative AI", "Responsible AI"],
+    credentialId: "wpfg9gkbvxmc",
+    link: "",
+    icon: <Sparkles className="w-6 h-6 text-secondary" />
+  },
+  {
+    title: "Analyzing and Visualizing Data with Microsoft Power BI",
     org: "Air France",
+    date: "Feb 2025",
     category: "Data Analytics",
     description: "Data modeling, analysis and dashboards with Power BI.",
     tags: ["Power BI", "Data Visualization", "Analytics"],
+    credentialId: "",
     link: "",
-    icon: <Cpu className="w-6 h-6 text-primary" />
+    icon: <BarChart3 className="w-6 h-6 text-primary" />
   },
   {
-    title: "Mathematics for Machine Learning and Data Science",
-    org: "Coursera",
-    category: "Machine Learning",
-    description: "Linear algebra, calculus, probability and statistics for ML.",
-    tags: ["Linear Algebra", "Calculus", "Statistics"],
+    title: "Offensive Hacking Unfolded - The Beginner's Edition",
+    org: "ComproAvi School",
+    date: "Aug 2024",
+    category: "Cybersecurity",
+    description: "Introduction to offensive security: reconnaissance, vulnerability assessment and ethical hacking tools.",
+    tags: ["Vulnerability Assessment", "Kali Linux"],
+    credentialId: "",
     link: "",
-    icon: <CheckCircle2 className="w-6 h-6 text-secondary" />
+    icon: <Lock className="w-6 h-6 text-secondary" />
   },
   {
     title: "Databases and SQL for Data Science with Python",
     org: "IBM",
+    date: "Aug 2024",
     category: "Databases",
     description: "Querying relational databases with SQL and Python.",
-    tags: ["SQL", "Python", "Databases"],
+    tags: ["SQL", "Python", "NumPy", "SciPy"],
+    credentialId: "V9OL3T6750LF",
     link: "",
     icon: <Database className="w-6 h-6 text-primary" />
+  },
+  {
+    title: "Databases and SQL for Data Science",
+    org: "Coursera",
+    date: "Aug 2024",
+    category: "Databases",
+    description: "Relational database fundamentals and SQL for data analysis.",
+    tags: ["SQL", "Databases"],
+    credentialId: "",
+    link: "",
+    icon: <Layers className="w-6 h-6 text-secondary" />
+  },
+  {
+    title: "Introduction to IoT",
+    org: "Cisco",
+    date: "Jul 2024",
+    category: "IoT",
+    description: "Fundamentals of the Internet of Things: connected devices, networks and data.",
+    tags: ["IoT", "Networking"],
+    credentialId: "",
+    link: "",
+    icon: <Wifi className="w-6 h-6 text-primary" />
+  },
+  {
+    title: "Spring Boot",
+    org: "Amigoscode",
+    date: "Jan 2024",
+    category: "Backend",
+    description: "Building Java backend applications and REST APIs with Spring Boot.",
+    tags: ["Spring Boot", "Java", "REST APIs"],
+    credentialId: "",
+    link: "",
+    icon: <Leaf className="w-6 h-6 text-secondary" />
+  },
+  {
+    title: "Mathematics for Machine Learning and Data Science",
+    org: "Coursera",
+    date: "",
+    category: "Machine Learning",
+    description: "Linear algebra, calculus, probability and statistics for ML.",
+    tags: ["Linear Algebra", "Calculus", "Statistics"],
+    credentialId: "",
+    link: "",
+    icon: <CheckCircle2 className="w-6 h-6 text-primary" />
   }
 ];
 
@@ -170,7 +246,7 @@ export default function Certifications() {
                 </div>
 
                 <div className="mb-6 relative z-10">
-                  <div className="text-xs font-mono text-primary mb-3 uppercase tracking-wider">{cert.category}</div>
+                  <div className="text-xs font-mono text-primary mb-3 uppercase tracking-wider">{cert.category}{cert.date && <span className="text-gray-500"> · {cert.date}</span>}</div>
                   <div className="flex items-start justify-between gap-4 mb-2">
                     <h4 className="text-xl font-bold text-white leading-snug group-hover:text-primary transition-colors">{cert.title}</h4>
                     {cert.link && (
@@ -180,6 +256,9 @@ export default function Certifications() {
                     )}
                   </div>
                   <div className="text-sm font-medium text-gray-400">{cert.org}</div>
+                  {cert.credentialId && (
+                    <div className="text-[11px] font-mono text-gray-600 mt-1">ID: {cert.credentialId}</div>
+                  )}
                 </div>
                 
                 <p className="text-gray-500 text-sm leading-relaxed mb-8 flex-1 relative z-10">
