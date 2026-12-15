@@ -26,7 +26,7 @@ const EDUCATION = [
       "NLP",
       "MLOps"
     ],
-    involvement: ["Work-study at Air France", "Generative AI Hackathon Finalist", "End-to-end AI projects"]
+    involvement: ["Work-study at Air France", "Generative AI Hackathon Finalist", "Hackathon Mobilités 2026 · Special Jury Prize", "End-to-end AI projects"]
   },
   {
     id: "m1",

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award, BrainCircuit, Database, CheckCircle2, ShieldCheck, Network, Cpu, ExternalLink } from "lucide-react";
+import { Trophy, BrainCircuit, Database, CheckCircle2, ShieldCheck, Network, Cpu, ExternalLink, Play, Code2, Globe, Link2, Users } from "lucide-react";
 
 const AI_CERTIFICATIONS = [
   {
@@ -51,6 +51,64 @@ const AI_CERTIFICATIONS = [
   }
 ];
 
+const HACKATHONS = [
+  {
+    title: "BridgeFinder — Relate by Neo4j Hackathon",
+    result: "Submitted project",
+    date: "Dec 2026",
+    org: "Neo4j · Team GenIA",
+    description:
+      "Multi-agent system (planner, researcher, graph analyst, critic, answer) that finds hidden bridges between scientific fields. Real papers from OpenAlex are loaded into a Relate graph, then a Cypher shortestPath query looks for paths with no direct citation. Every bridge is shown with its sources.",
+    tags: ["Neo4j", "Cypher", "AI Agents", "OpenAlex", "Knowledge Graph"],
+    links: [
+      { label: "Demo", href: "https://youtu.be/VspOE-fSA-Q", icon: <Play className="w-3.5 h-3.5" /> },
+      { label: "Code", href: "https://github.com/abdelaziz-lounes/AI-Tinkerers-Neo4j_Hackathon", icon: <Code2 className="w-3.5 h-3.5" /> },
+      { label: "Devpost", href: "https://devpost.com/software/bridgefinder", icon: <Globe className="w-3.5 h-3.5" /> },
+    ],
+    icon: <Network className="w-6 h-6 text-primary" />,
+  },
+  {
+    title: "Hackathon Mobilités 2026 — Spécial Dataviz",
+    result: "Special Jury Prize",
+    date: "Nov 2026",
+    org: "Île-de-France Mobilités · Team Les Isochrones",
+    description:
+      "Interactive visualization of spatial accessibility across Île-de-France, crossing open data on commuting flows, public transit supply and cycling infrastructure.",
+    tags: ["Dataviz", "Open Data", "Data Science", "Mobility"],
+    links: [
+      { label: "Project", href: "https://hackathons-mobilites.github.io/hackaviz_2026/?preview=true&projet=5&vue=dataviz", icon: <Globe className="w-3.5 h-3.5" /> },
+      { label: "Post", href: "https://www.linkedin.com/posts/veasna-ra_hackathon-dataviz-datascience-ugcPost-7531893570337681408-l2mL", icon: <Link2 className="w-3.5 h-3.5" /> },
+    ],
+    icon: <Trophy className="w-6 h-6 text-secondary" />,
+  },
+  {
+    title: "Generative AI Hackathon",
+    result: "Finalist",
+    date: "Mar 2026",
+    org: "Hosted at Cisco · Team 23",
+    description:
+      "Finalist among 35 teams and about 200 students. Challenge from Mastercard, G2A Consulting and Auvergne-Rhône-Alpes Tourisme: optimizing tourism marketing campaigns with generative AI, from business need to a working technical proposal in a few days.",
+    tags: ["Generative AI", "Data", "Marketing", "Teamwork"],
+    links: [
+      { label: "Post", href: "https://www.linkedin.com/posts/lounes-abdelaziz_hackathon-generativeai-ai-ugcPost-7443610375238955008-nSc4", icon: <Link2 className="w-3.5 h-3.5" /> },
+    ],
+    icon: <BrainCircuit className="w-6 h-6 text-primary" />,
+  },
+  {
+    title: "Créativ'Week Altern'Up 2026",
+    result: "Participant",
+    date: "Jun 2026",
+    org: "FIPA · SODESI · Air France · Brussels",
+    description:
+      "A week in Brussels dedicated to entrepreneurship and innovation for work-study students, with talks, coaching, a visit of BeCentral and feedback from a jury.",
+    tags: ["Entrepreneurship", "Innovation", "Networking"],
+    links: [
+      { label: "Post", href: "https://www.linkedin.com/posts/lounes-abdelaziz_alternup-creativweek-bruxelles-ugcPost-7471494054690762752-q3cK", icon: <Link2 className="w-3.5 h-3.5" /> },
+    ],
+    icon: <Users className="w-6 h-6 text-secondary" />,
+  },
+];
+
 export default function Certifications() {
   return (
     <section className="py-20 md:py-32 px-4 md:px-6 max-w-7xl mx-auto min-h-screen relative z-10 overflow-hidden">
@@ -75,10 +133,10 @@ export default function Certifications() {
               Digital Archive
             </span>
             <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6 text-white">
-              Certifications & <span className="text-gradient">Learning</span>
+              Certifications & <span className="text-gradient">Hackathons</span>
             </h2>
             <p className="text-gray-400 font-light text-lg max-w-3xl mx-auto leading-relaxed">
-              Courses that back my work in generative AI, data engineering and machine learning.
+              Courses and competitions that back my work in generative AI, data engineering and machine learning.
             </p>
           </motion.div>
         </div>
@@ -141,7 +199,70 @@ export default function Certifications() {
         </div>
 
 
+        {/* Hackathons */}
+        <div className="mb-12 md:mb-24">
+          <motion.h3
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="text-2xl font-bold text-white mb-10 flex items-center gap-3 border-b border-white/10 pb-4 inline-flex pr-12"
+          >
+            <Trophy className="text-secondary w-6 h-6" /> Hackathons & Events
+          </motion.h3>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {HACKATHONS.map((h, idx) => (
+              <motion.div
+                key={h.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                whileHover={{ y: -5 }}
+                className="glass p-6 md:p-8 rounded-3xl border border-white/10 hover:border-secondary/40 transition-all duration-300 group relative overflow-hidden flex flex-col h-full"
+              >
+                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-30 transition-opacity">{h.icon}</div>
+
+                <div className="mb-5 relative z-10">
+                  <div className="flex items-center gap-3 mb-3 flex-wrap">
+                    <span className="text-xs font-mono text-secondary uppercase tracking-wider">{h.date}</span>
+                    <span className="text-[10px] font-mono px-2 py-1 rounded-full bg-secondary/15 border border-secondary/40 text-secondary uppercase tracking-wider">
+                      {h.result}
+                    </span>
+                  </div>
+                  <h4 className="text-xl font-bold text-white leading-snug group-hover:text-secondary transition-colors mb-2">{h.title}</h4>
+                  <div className="text-sm font-medium text-gray-400">{h.org}</div>
+                </div>
+
+                <p className="text-gray-500 text-sm leading-relaxed mb-6 flex-1 relative z-10">{h.description}</p>
+
+                <div className="flex flex-wrap gap-2 mb-5 relative z-10">
+                  {h.tags.map(tag => (
+                    <span key={tag} className="text-[10px] font-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-gray-300">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-3 relative z-10">
+                  {h.links.map(l => (
+                    <a
+                      key={l.label}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-full border border-white/15 bg-white/5 text-gray-300 hover:text-white hover:border-secondary/50 transition-colors"
+                    >
+                      {l.icon}
+                      {l.label}
+                      <ExternalLink className="w-3 h-3 opacity-60" />
+                    </a>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
 
       </div>
     </section>
