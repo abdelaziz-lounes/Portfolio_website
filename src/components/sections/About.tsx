@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { Fingerprint, Target, BrainCircuit, Activity, Cpu, Network, Zap, Lightbulb } from "lucide-react";
 
 export default function About() {
@@ -80,7 +81,7 @@ export default function About() {
             {/* HUD Stats/Focus Column */}
             <div className="w-full lg:w-72 glass p-6 rounded-2xl border border-white/5 relative overflow-hidden shrink-0">
               <div className="absolute inset-0 bg-gradient-to-b from-midnight/80 to-transparent pointer-events-none" />
-              <div className="relative z-10 space-y-4">
+              <Stagger className="relative z-10 space-y-4" stagger={0.07} delay={0.2}>
                 <span className="text-xs font-mono text-gray-500 uppercase tracking-widest block mb-6">Core Focus</span>
                 {[
                   "Multi-Agent Orchestration",
@@ -92,11 +93,11 @@ export default function About() {
                   "Cloud AI (GCP / Vertex AI)",
                   "Data Engineering & ETL"
                 ].map((item, i) => (
-                  <div key={item} className="flex items-center gap-3 text-sm font-mono text-gray-300">
+                  <StaggerItem key={item} className="flex items-center gap-3 text-sm font-mono text-gray-300">
                     <Activity className="w-3 h-3 text-secondary" /> {item}
-                  </div>
+                  </StaggerItem>
                 ))}
-              </div>
+              </Stagger>
             </div>
           </div>
         </motion.div>

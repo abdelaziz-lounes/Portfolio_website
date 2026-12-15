@@ -235,7 +235,7 @@ export default function Certifications() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                transition={{ duration: 0.6, delay: (idx % 3) * 0.1 }}
                 whileHover={{ y: -5 }}
                 className="glass p-6 md:p-8 rounded-3xl border border-white/10 hover:border-primary/40 transition-all duration-300 group relative overflow-hidden flex flex-col h-full"
               >
@@ -296,7 +296,7 @@ export default function Certifications() {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                transition={{ duration: 0.6, delay: (idx % 3) * 0.1 }}
                 whileHover={{ y: -5 }}
                 className="glass p-6 md:p-8 rounded-3xl border border-white/10 hover:border-secondary/40 transition-all duration-300 group relative overflow-hidden flex flex-col h-full"
               >

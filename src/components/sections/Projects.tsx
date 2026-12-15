@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, X, Lock, Trophy } from "lucide-react";
 
@@ -321,10 +322,19 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 const stepEase = "[transition-timing-function:steps(3)]";
 
-function Cover({ project, ratio }: { project: Project; ratio?: number }) {
+function Cover({ project, ratio, scrollFx = true }: { project: Project; ratio?: number; scrollFx?: boolean }) {
   const [failed, setFailed] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  // The photo drifts slightly slower than the page while the card crosses the screen.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], scrollFx ? ["-7%", "7%"] : ["0%", "0%"]);
   return (
-    <div
+    <motion.div
+      ref={ref}
+      initial={scrollFx ? { clipPath: "inset(0 0 100% 0)" } : false}
+      whileInView={{ clipPath: "inset(0 0 0% 0)" }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       className="relative overflow-hidden bg-white/5 w-full grayscale transition-[filter] duration-700 group-hover:grayscale-0 group-focus-visible:grayscale-0"
       style={{ aspectRatio: `${ratio ?? project.ratio} / 1` }}
     >
@@ -332,16 +342,18 @@ function Cover({ project, ratio }: { project: Project; ratio?: number }) {
       <div className="absolute inset-0 bg-gradient-to-br from-secondary/40 via-midnight to-primary/10" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:20px_20px]" />
       {!failed && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          onError={() => setFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
-        />
+        <motion.div style={{ y }} className="absolute -inset-y-[9%] inset-x-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            onError={() => setFailed(true)}
+            className="h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+          />
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -393,10 +405,12 @@ export default function Projects() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
             <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-primary">[02] — Projects</p>
             <h2 className="mt-5 text-[clamp(2.75rem,8vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-tighter text-white">
-              <span className="block">Recent</span>
-              <span className="block">
-                projects<span className="text-primary">.</span>
-              </span>
+              <Reveal variant="mask" className="block"><span className="block">Recent</span></Reveal>
+              <Reveal variant="mask" delay={0.12} className="block">
+                <span className="block">
+                  projects<span className="text-primary">.</span>
+                </span>
+              </Reveal>
             </h2>
           </motion.div>
           <p className="max-w-xs text-[13px] leading-relaxed text-white/70 font-mono">
@@ -462,10 +476,11 @@ export default function Projects() {
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 60 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "0px 0px -8% 0px" }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, delay: (i % 3) * 0.08, ease: "easeOut" }}
+                  transition={{ duration: 0.8, delay: (i % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
                   className="mb-12 break-inside-avoid md:mb-16"
                 >
                   <button
@@ -504,9 +519,10 @@ export default function Projects() {
             {visible.map((project, i) => (
               <motion.li
                 key={project.id}
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3, delay: i * 0.05 }}
+                initial={{ opacity: 0, x: -24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "0px 0px -5% 0px" }}
+                transition={{ duration: 0.5, delay: (i % 4) * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 className="border-b border-white/10"
               >
                 <button
@@ -565,7 +581,7 @@ export default function Projects() {
               className="group w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#0b0b10] border border-white/15"
             >
               <div className="relative">
-                <Cover project={selected} ratio={2.4} />
+                <Cover project={selected} ratio={2.4} scrollFx={false} />
                 <button
                   onClick={() => setSelected(null)}
                   aria-label="Close"
