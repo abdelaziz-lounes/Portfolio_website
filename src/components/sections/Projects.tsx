@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { createPortal } from "react-dom";
 import { ArrowUpRight, X, Lock, Trophy } from "lucide-react";
+import { asset } from "@/lib/asset";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -12,7 +13,7 @@ const GithubIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-type Category = "GenAI & RAG" | "Agents & Automation" | "Machine Learning" | "MLOps" | "AI Security";
+type Category = "GenAI & RAG" | "Agents & Automation" | "Machine Learning" | "MLOps" | "AI Security" | "Data Viz";
 
 interface Project {
   id: string;
@@ -63,6 +64,35 @@ const PROJECTS: Project[] = [
     ],
     tech: ["Python", "Gemini API", "LLM-as-a-Judge", "K-Means", "XGBoost", "ETL"],
     githubUrl: "https://github.com/abdelaziz-lounes",
+  },
+  {
+    id: "cartes-postales",
+    title: "Cartes Postales — 1930s Archive Photos on a Map",
+    subtitle: "pictorIA × Archives nationales Hackathon",
+    year: "2026",
+    context: "Hackathon",
+    category: "Data Viz",
+    tags: ["Data Viz"],
+    image: asset("/projects/cartes-postales.jpg"),
+    ratio: 1.6,
+    description:
+      "An interactive map of 247 Archives nationales photographs of the Paris region in the 1930s, built in a team at the pictorIA × Archives nationales hackathon on AI for image and audiovisual archives. The team indexed what each photo shows (churches, bridges, rivers, streets…) with Arkindex and Snoop; I built the map that makes those annotations explorable.",
+    highlights: [
+      "Photos placed on a map as \"piles of prints\" that spread out as you zoom in",
+      "Each photo opens as a postcard that flips over to show its transcription; every term on the back filters the map",
+      "Term filters with live counts and AND logic, plus search by place, subject, date and author",
+      "Joined the Arkindex annotation export to the archive metadata, recovering rows that only matched by image ID",
+      "Three IGN base maps (today, 1950 aerial, 1850 État-major) and a time lens that shows the past under the cursor",
+      "A guided tour of about 90 seconds across the region, used for the live demo",
+    ],
+    metrics: [
+      { value: "247", label: "Archive photos" },
+      { value: "29", label: "Indexed subjects" },
+      { value: "3", label: "Eras of base maps" },
+    ],
+    tech: ["JavaScript", "Leaflet", "Leaflet.markercluster", "PapaParse", "IIIF", "IGN Géoplateforme", "Arkindex", "Snoop", "GitHub Pages"],
+    githubUrl: "https://github.com/AlZorba/cartes_postales",
+    liveUrl: "https://alzorba.github.io/cartes_postales/",
   },
   {
     id: "bridgefinder",
@@ -316,7 +346,7 @@ const PROJECTS: Project[] = [
   },
 ];
 
-const FILTERS: ("All" | Category)[] = ["All", "GenAI & RAG", "Agents & Automation", "Machine Learning", "MLOps", "AI Security"];
+const FILTERS: ("All" | Category)[] = ["All", "GenAI & RAG", "Agents & Automation", "Machine Learning", "MLOps", "AI Security", "Data Viz"];
 const PAGE_SIZE = 6;
 const pad = (n: number) => String(n).padStart(2, "0");
 
