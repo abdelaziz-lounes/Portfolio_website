@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, X, Lock, Trophy } from "lucide-react";
+import { ArrowUpRight, X, Lock, Play, Trophy } from "lucide-react";
 import { asset } from "@/lib/asset";
 
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -32,6 +32,7 @@ interface Project {
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
+  videoUrl?: string;
   confidential?: boolean;
 }
 
@@ -64,6 +65,37 @@ const PROJECTS: Project[] = [
     ],
     tech: ["Python", "Gemini API", "LLM-as-a-Judge", "K-Means", "XGBoost", "ETL"],
     githubUrl: "https://github.com/abdelaziz-lounes",
+  },
+  {
+    id: "kaoly-bureau-sav",
+    title: "Bureau SAV — AI After-Sales Desk & Voice Agent",
+    subtitle: "Kaoly Hackathon · Team 1visit",
+    year: "2026",
+    context: "Hackathon",
+    category: "Agents & Automation",
+    tags: ["Agents & Automation", "GenAI & RAG"],
+    image: asset("/projects/kaoly-bureau-sav.jpg"),
+    ratio: 1.92,
+    description:
+      "An AI after-sales desk for a fictional refrigeration company that is not allowed to hire, built in one day by a team of two on the hackathon's dataset. A breakdown email comes in; Claude reads it, the company's own data gives the spare part, where it is and which technician to send, and a person approves. A voice agent also calls back missed callers, talking and listening in the browser.",
+    highlights: [
+      "My part: data research, the \"company brain\", the Claude calls, the API and the deployment",
+      "Voice agent that holds a spoken conversation using only the caller's file (machines, contract, last visit, free technician), then turns the call into a service request; browser demo, no number is dialled",
+      "5 Claude calls with one job each; plain Python sets the order, and JSON schemas only allow ids that exist in the data",
+      "Paris and Lyon exports (48 MB: customers, machines, contracts, stock, visits) joined into one 8 MB file, rebuilt in about 2 seconds",
+      "Found that 21 of the 43 jobs waiting for a part could go the same day with stock the company already had",
+      "One payment reminder per customer for all overdue invoices, leaving out 112 invoices to correct first",
+      "Nothing is sent by itself: a person approves every reply, hand-off and reminder",
+    ],
+    metrics: [
+      { value: "11/11", label: "Right customer, test emails" },
+      { value: "5–10 s", label: "Per email" },
+      { value: "21/43", label: "Blocked jobs fixable same day" },
+    ],
+    tech: ["Python", "FastAPI", "Claude Opus 5.5", "Anthropic SDK", "Structured outputs", "Web Speech API", "Jinja", "Pico.css", "Vercel"],
+    githubUrl: "https://github.com/abdelaziz-lounes/kaoly-hackathon",
+    liveUrl: "https://kaoly-hackathon-tan.vercel.app",
+    videoUrl: "https://kaoly-hackathon-tan.vercel.app/demo.mp4",
   },
   {
     id: "cartes-postales",
@@ -678,6 +710,16 @@ export default function Projects() {
                       className="inline-flex items-center gap-2 border border-white/40 px-4 py-2.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white hover:border-white transition-colors"
                     >
                       Live demo <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  )}
+                  {selected.videoUrl && (
+                    <a
+                      href={selected.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 border border-white/40 px-4 py-2.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white hover:border-white transition-colors"
+                    >
+                      <Play className="w-4 h-4" /> Demo video
                     </a>
                   )}
                   {selected.confidential && (
